@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dealer Survey QR poster — TVS Lanka (Pvt) Ltd</title>
+<link rel="icon" href="tvs-logo.jpg">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#dde3ee;font-family:"Segoe UI",system-ui,Roboto,"Noto Sans","Noto Sans Sinhala","Iskoola Pota","Noto Sans Tamil","Latha",sans-serif;color:#14213d}
+.bar{max-width:210mm;margin:14px auto;display:flex;gap:8px;justify-content:center}
+.bar button{border:0;background:#16397f;color:#fff;font-weight:700;padding:10px 16px;border-radius:10px;cursor:pointer;font-size:14px}
+.page{width:210mm;height:297mm;margin:0 auto 20px;background:#fff;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.15);overflow:hidden}
+.top{background:linear-gradient(135deg,#16397f,#1f4fae);color:#fff;padding:11mm 16mm 9mm;position:relative}
+.top:after{content:"";position:absolute;right:-30mm;top:-30mm;width:90mm;height:90mm;border-radius:50%;background:rgba(255,255,255,.07)}
+.brand{display:flex;align-items:center;gap:5mm}
+.brand img{width:20mm;height:20mm;border-radius:4mm;background:#fff;padding:1mm}
+.brand b{font-size:7mm;display:block}
+.brand span{font-size:4mm;opacity:.85}
+.titles{margin-top:7mm}
+.titles h1{margin:0;font-size:11mm;line-height:1.15}
+.titles p{margin:2mm 0 0;font-size:6.4mm;opacity:.95;line-height:1.35}
+.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6mm 16mm 4mm;text-align:center}
+.qrbox{border:2.5mm solid #16397f;border-radius:8mm;padding:6mm;background:#fff;position:relative}
+.qrbox img.q{width:74mm;height:74mm;display:block}
+.qrbox img.l{position:absolute;left:50%;top:50%;width:16mm;height:16mm;transform:translate(-50%,-50%);background:#fff;border-radius:3mm;padding:1.4mm}
+.scan{margin-top:5mm;font-size:6.2mm;font-weight:800;line-height:1.5}
+.scan span{display:block;font-weight:700;color:#4a5670;font-size:5.4mm}
+.url{margin-top:5mm;font-size:4.6mm;color:#1f4fae;font-weight:700;letter-spacing:.2px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;padding:0 16mm 5mm}
+.st{background:#f3f5fa;border-radius:5mm;padding:4mm;text-align:center}
+.st i{display:flex;align-items:center;justify-content:center;width:10mm;height:10mm;border-radius:50%;background:#16397f;color:#fff;font-style:normal;font-weight:800;margin:0 auto 3mm;font-size:5mm}
+.st b{display:block;font-size:4.4mm;margin-bottom:1.5mm}
+.st span{display:block;font-size:3.7mm;color:#4a5670;line-height:1.45}
+.foot{border-top:1.2mm solid #d22630;padding:5mm 16mm;display:flex;justify-content:space-between;font-size:3.6mm;color:#7a859b}
+@media print{body{background:#fff}.bar{display:none}.page{box-shadow:none;margin:0}}
+.sil{font-size:1.18em}
+html.img body{background:#fff}html.img .bar{display:none}html.img .page{margin:0;box-shadow:none}
+</style>
+</head>
+<body>
+<script>if(/[?&]img/.test(location.search))document.documentElement.classList.add('img')</script>
+<div class="bar"><button onclick="window.print()">Print / Save as PDF</button></div>
+<div class="page">
+  <div class="top">
+    <div class="brand"><img src="tvs-logo.jpg" alt="TVS"><div><b>TVS Lanka (Pvt) Ltd</b><span>Vehicle Assembly Complex – Horana</span></div></div>
+    <div class="titles">
+      <h1>Dealer Satisfaction Survey</h1>
+      <p><span class="sil">අලෙවි නියෝජිත තෘප්ති සමීක්ෂණය</span><br>முகவர் திருப்தி ஆய்வு</p>
+    </div>
+  </div>
+  <div class="mid">
+    <div class="qrbox"><img class="q" src="qr.png" alt="QR code"><img class="l" src="tvs-logo.jpg" alt=""></div>
+    <div class="scan">Scan with your phone camera
+      <span class="sil">ඔබේ දුරකථන කැමරාවෙන් ස්කෑන් කරන්න</span>
+      <span>உங்கள் தொலைபேசி கேமராவால் ஸ்கேன் செய்யவும்</span></div>
+    <div class="url">denuwantvsl-max.github.io/tvs-dealer-survey</div>
+  </div>
+  <div class="steps">
+    <div class="st"><i>1</i><b>Choose language</b><span>English · සිංහල · தமிழ்</span></div>
+    <div class="st"><i>2</i><b>8 short questions</b><span>About 3 minutes<br>මිනිත්තු 3ක් පමණ · சுமார் 3 நிமிடங்கள்</span></div>
+    <div class="st"><i>3</i><b>Submit</b><span>Allow location when asked<br>ස්ථානයට අවසර දෙන්න · இருப்பிடத்தை அனுமதிக்கவும்</span></div>
+  </div>
+  <div class="foot"><span>Thank you for your feedback · ස්තූතියි · நன்றி</span><span>TVS/QMS/CSR/01 · ISO 9001:2015</span></div>
+</div>
+</body>
+</html>

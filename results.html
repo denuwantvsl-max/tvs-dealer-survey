@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dealer Survey Results — TVS Lanka (Pvt) Ltd</title>
+<link rel="icon" href="tvs-logo.jpg">
+<style>
+:root{--blue:#16397f;--blue2:#1f4fae;--soft:#eaf0fb;--red:#d22630;--ink:#14213d;--ink2:#4a5670;--ink3:#7a859b;--line:#e1e6ef;--bg:#f3f5fa;
+--hs:#15803d;--s:#65a30d;--u:#d97706;--hu:#c0262d;--na:#c3cad7;--good:#15803d;--warn:#c27c0e;--bad:#c0262d;
+font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans","Noto Sans Sinhala","Noto Sans Tamil",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue2)}
+.hide{display:none!important}
+/* login */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(150deg,#0f2b63,#1f4fae)}
+#login form{width:min(380px,100%);background:#fff;border-radius:20px;padding:30px 26px;box-shadow:0 20px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:12px}
+#login img{width:60px;height:60px;align-self:center;border-radius:12px}
+#login h1{margin:0;text-align:center;font-size:19px}
+#login p{margin:0 0 4px;text-align:center;color:var(--ink3);font-size:13px;line-height:1.5}
+#login label{font-size:12.5px;font-weight:600;color:var(--ink2)}
+#login input{width:100%;margin-top:5px;padding:11px 12px;border:1.5px solid var(--line);border-radius:11px;font-size:15px;outline:none}
+#login input:focus{border-color:var(--blue2)}
+#login .err{min-height:18px;color:var(--bad);font-size:13px;text-align:center}
+/* shell */
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hd{max-width:1320px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hd img{width:40px;height:40px;border-radius:9px}
+.hd .t{flex:1;min-width:200px}
+.hd .t b{display:block;font-size:16px;color:var(--blue)}
+.hd .t span{font-size:12px;color:var(--ink3)}
+.hd .who{font-size:12.5px;color:var(--ink3)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-weight:600;font-size:13px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:#c5cddc}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn svg{width:15px;height:15px}
+select.sel{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;font-weight:600}
+main{max-width:1320px;margin:0 auto;padding:18px 20px 60px}
+.grid{display:grid;gap:14px}
+.g6{grid-template-columns:repeat(6,1fr)} .g2{grid-template-columns:1.25fr 1fr} .g2e{grid-template-columns:1fr 1fr}
+@media(max-width:1100px){.g6{grid-template-columns:repeat(3,1fr)}.g2,.g2e{grid-template-columns:1fr}}
+@media(max-width:620px){.g6{grid-template-columns:repeat(2,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.card h3{margin:0 0 3px;font-size:15px}
+.card .cs{margin:0 0 14px;color:var(--ink3);font-size:12.5px}
+.sec{margin-top:14px}
+.kpi .l{font-size:12px;color:var(--ink3);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.kpi .v{font-size:28px;font-weight:800;margin:6px 0 2px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:14px;font-weight:600;color:var(--ink3)}
+.kpi .d{font-size:12.5px;color:var(--ink2)}
+.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.status{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.status .qr{width:92px;height:92px;border:1px solid var(--line);border-radius:10px;padding:4px;background:#fff}
+.status .info{flex:1;min-width:0}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.badge.open{background:#e8f6ed;color:var(--good)}.badge.closed{background:#fdecec;color:var(--bad)}.badge.notyet{background:#fdf4e2;color:var(--warn)}
+.badge i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.link{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.link code{max-width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;word-break:break-all}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{text-align:left;font-size:11.5px;color:var(--ink3);text-transform:uppercase;letter-spacing:.3px;font-weight:700;padding:8px 8px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+table.t td{padding:8px 8px;border-bottom:1px solid #eef1f6;vertical-align:middle}
+table.t tr:last-child td{border-bottom:0}
+table.t td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.t th.n{text-align:right}
+.scroll{overflow:auto;max-height:520px}
+.stack{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--bg);min-width:120px}
+.stack i{display:block;height:100%}
+.hbar{position:relative;height:10px;background:var(--bg);border-radius:6px;min-width:80px}
+.hbar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.hbar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+svg text{font-family:inherit}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tools input,.tools select{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;min-width:0}
+.tools input{flex:1;min-width:180px}
+.flag{display:inline-block;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700;margin:1px 3px 1px 0;white-space:nowrap}
+.flag.r{background:#fdecec;color:var(--bad)}.flag.a{background:#fdf4e2;color:#8a5a06}.flag.g{background:#eef1f6;color:var(--ink2)}.flag.ok{background:#e8f6ed;color:var(--good)}
+tr.click{cursor:pointer} tr.click:hover td{background:#f8faff}
+tr.dim td{opacity:.55}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.score{font-weight:800}
+.dist-list{columns:3 260px;column-gap:20px}
+.dist-list .grp{break-inside:avoid;margin-bottom:14px}
+.dist-list h4{margin:0 0 5px;font-size:13px;color:var(--blue)}
+.dist-list ul{margin:0;padding-left:16px;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.comments{display:grid;gap:10px}
+.cm{border:1px solid var(--line);border-left:4px solid var(--blue2);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.5}
+.cm .m{font-size:12px;color:var(--ink3);margin-top:4px}
+/* drawer */
+#drawer{position:fixed;inset:0;background:rgba(15,25,50,.45);z-index:50;display:flex;justify-content:flex-end}
+#drawer .pane{width:min(560px,100%);height:100%;background:#fff;overflow:auto;padding:22px;box-shadow:-10px 0 40px rgba(0,0,0,.2)}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:13.5px}
+.kv div:nth-child(odd){color:var(--ink3)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2740;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;z-index:60}
+.loading{padding:60px;text-align:center;color:var(--ink3)}
+.note{font-size:12px;color:var(--ink3);margin-top:8px;line-height:1.5}
+@media(max-width:620px){.hd{padding:8px 12px;gap:8px}.hd .t{min-width:0;flex-basis:calc(100% - 60px)}.hd .t span,.hd .who{display:none}main{padding:12px 10px 40px}.status .qr{width:72px;height:72px}.kpi .v{font-size:23px}.kv{grid-template-columns:110px 1fr}}
+@media print{header .btn,header select,.tools,#drawer{display:none!important}body{background:#fff}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div id="login">
+  <form id="lf" autocomplete="on">
+    <img src="tvs-logo.jpg" alt="TVS">
+    <h1>Dealer Survey Results</h1>
+    <p>TVS Lanka (Pvt) Ltd · Vehicle Assembly Complex – Horana<br>Use your ISO dashboard username and PIN.</p>
+    <label>Username<input id="lu" autocomplete="username" required></label>
+    <label>PIN<input id="lp" type="password" inputmode="numeric" autocomplete="current-password" required></label>
+    <div class="err" id="le"></div>
+    <button class="btn primary" style="justify-content:center;padding:12px" id="lb">Log in</button>
+  </form>
+</div>
+
+<div id="app" class="hide">
+<header><div class="hd">
+  <img src="tvs-logo.jpg" alt="TVS">
+  <div class="t"><b>Dealer Satisfaction Survey — Results</b><span>Objective TVS/QMS/MP/07 · ISO 9001:2015 clause 9.1.2 · form TVS/QMS/CSR/01</span></div>
+  <select class="sel" id="year" title="Survey year"></select>
+  <button class="btn" id="refresh" title="Reload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Refresh</button>
+  <button class="btn" id="csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>CSV</button>
+  <a class="btn" id="sheet" target="_blank" rel="noopener">Sheet</a>
+  <span class="who" id="who"></span>
+  <button class="btn" id="logout">Log out</button>
+</div></header>
+<main id="main"><div class="loading">Loading…</div></main>
+</div>
+<div id="drawer" class="hide"><div class="pane" id="dpane"></div></div>
+
+<script>
+(function () {
+'use strict';
+var API = 'https://script.google.com/macros/s/AKfycbxqYe1v3W4KRSIdolJx6gSwl8X5efK9eaK_THWYL55H6sTrdy7Cd-HVAk3pGG1rTebzKg/exec';
+var SURVEY_URL = 'https://denuwantvsl-max.github.io/tvs-dealer-survey/';
+var KEY = 'tvsSurveyAdmin';
+var Q = ['Timely delivery of vehicle stock', 'Vehicle condition on receipt', 'Staff know-how / expertise', 'Discipline / behaviour of delivery staff',
+  'Communication with client', 'Quality of assembled vehicle', 'Response to reported issues', 'Overall value for business'];
+var PTS = { 'Highly Satisfied': 10, 'Satisfied': 7, 'Unsatisfied': 3, 'Highly Unsatisfied': 0 };
+var ANS = [['Highly Satisfied', 'var(--hs)'], ['Satisfied', 'var(--s)'], ['Unsatisfied', 'var(--u)'], ['Highly Unsatisfied', 'var(--hu)'], ['Not applicable', 'var(--na)']];
+var LANG = { en: 'English', si: 'Sinhala', ta: 'Tamil' };
+// approximate district capitals (for the "far from district" check and the map)
+var DC = { Ampara: [7.2975, 81.682], Anuradhapura: [8.3114, 80.4037], Badulla: [6.9934, 81.055], Batticaloa: [7.731, 81.6747], Colombo: [6.9271, 79.8612],
+  Galle: [6.0535, 80.221], Gampaha: [7.0873, 80.0144], Hambantota: [6.1241, 81.1185], Jaffna: [9.6615, 80.0255], Kalutara: [6.5854, 79.9607], Kandy: [7.2906, 80.6337],
+  Kegalle: [7.2513, 80.3464], Kilinochchi: [9.3803, 80.377], Kurunegala: [7.4863, 80.3647], Mannar: [8.981, 79.9044], Matale: [7.4675, 80.6234], Matara: [5.9549, 80.555],
+  Monaragala: [6.8728, 81.3507], Mullaitivu: [9.2671, 80.8142], 'Nuwara Eliya': [6.9497, 80.7891], Polonnaruwa: [7.9403, 81.0188], Puttalam: [8.0362, 79.8283],
+  Ratnapura: [6.6828, 80.3992], Trincomalee: [8.5874, 81.2152], Vavuniya: [8.7514, 80.4971] };
+var FAR_KM = 60;
+var COAST = [[9.83,80.24],[9.72,80.06],[9.62,79.95],[9.52,80.1],[9.4,80.05],[9.1,79.95],[8.95,79.88],[8.7,79.92],[8.4,79.85],[8.2,79.75],[8,79.82],[7.6,79.8],[7.2,79.84],
+  [6.93,79.85],[6.58,79.96],[6.3,80.05],[6.05,80.2],[5.95,80.45],[5.92,80.59],[6.02,80.85],[6.12,81.12],[6.3,81.45],[6.5,81.7],[6.85,81.83],[7.3,81.85],[7.72,81.7],
+  [8.05,81.5],[8.3,81.35],[8.58,81.23],[8.85,81.05],[9.1,80.9],[9.3,80.8],[9.55,80.55],[9.75,80.4],[9.83,80.24]];
+
+var $ = function (id) { return document.getElementById(id); };
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+var sess = null, D = null, year = 0, filt = { q: '', status: 'Valid', dist: '' };
+
+function post(b) {
+  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(b) })
+    .then(function (r) { return r.text(); }).then(function (t) { try { return JSON.parse(t); } catch (e) { return { ok: false, error: 'Server not available.' }; } });
+}
+function toast(m) { var t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600); }
+
+/* ---------- login ---------- */
+try { var s0 = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s0 && s0.exp > Date.now()) sess = s0; } catch (e) {}
+$('lf').addEventListener('submit', function (e) {
+  e.preventDefault(); $('le').textContent = ''; $('lb').disabled = true; $('lb').textContent = 'Checking…';
+  post({ action: 'login', user: $('lu').value, pin: $('lp').value }).then(function (r) {
+    $('lb').disabled = false; $('lb').textContent = 'Log in';
+    if (!r.ok) { $('le').textContent = r.error || 'Login failed.'; return; }
+    sess = { token: r.token, name: r.name, view: r.view, exp: Date.now() + (r.hours || 6) * 3600e3 - 60e3 };
+    localStorage.setItem(KEY, JSON.stringify(sess)); $('lp').value = ''; start();
+  }).catch(function () { $('lb').disabled = false; $('lb').textContent = 'Log in'; $('le').textContent = 'Could not reach the server.'; });
+});
+$('logout').addEventListener('click', function () { if (sess) post({ action: 'logout', token: sess.token }); localStorage.removeItem(KEY); sess = null; location.reload(); });
+function start() { $('login').classList.add('hide'); $('app').classList.remove('hide'); $('who').textContent = sess.name + (sess.view ? ' (view only)' : ''); load(); }
+function load() {
+  $('main').innerHTML = '<div class="loading">Loading…</div>';
+  post({ action: 'surveyResults', token: sess.token }).then(function (r) {
+    if (r.auth === false) { localStorage.removeItem(KEY); location.reload(); return; }
+    if (!r.ok) { $('main').innerHTML = '<div class="loading">' + esc(r.error || 'Error') + '</div>'; return; }
+    D = r; $('sheet').href = r.sheetUrl;
+    var ys = {}; ys[r.settings.year] = 1; r.responses.forEach(function (x) { if (x.year) ys[x.year] = 1; });
+    var list = Object.keys(ys).map(Number).sort(function (a, b) { return b - a; });
+    if (!year || !ys[year]) year = r.settings.year;
+    $('year').innerHTML = list.map(function (y) { return '<option' + (y === year ? ' selected' : '') + '>' + y + '</option>'; }).join('');
+    render();
+  }).catch(function () { $('main').innerHTML = '<div class="loading">Could not reach the server. <button class="btn" onclick="location.reload()">Retry</button></div>'; });
+}
+$('year').addEventListener('change', function () { year = Number(this.value); render(); });
+$('refresh').addEventListener('click', load);
+
+/* ---------- maths ---------- */
+function rate(rows, qi) {
+  var got = 0, max = 0;
+  rows.forEach(function (r) { (qi == null ? r.answers : [r.answers[qi]]).forEach(function (a) { if (a in PTS) { got += PTS[a]; max += 10; } }); });
+  return max ? got / max * 100 : null;
+}
+function km(a, b) {
+  var R = 6371, dLa = (b[0] - a[0]) * Math.PI / 180, dLo = (b[1] - a[1]) * Math.PI / 180;
+  var h = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a[0] * Math.PI / 180) * Math.cos(b[0] * Math.PI / 180) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function flags(r) {
+  var f = [];
+  if (r.lat == null) f.push(['r', 'No GPS']);
+  else {
+    var c = DC[r.district];
+    if (r.lat < 5.8 || r.lat > 9.9 || r.lng < 79.5 || r.lng > 82) f.push(['r', 'Outside Sri Lanka']);
+    else if (c && km(c, [r.lat, r.lng]) > FAR_KM) f.push(['a', Math.round(km(c, [r.lat, r.lng])) + ' km from ' + r.district]);
+    if (r.acc != null && r.acc > 500) f.push(['a', 'GPS ±' + r.acc + ' m']);
+  }
+  if (r.secs != null && r.secs < 60) f.push(['a', 'Filled in ' + r.secs + ' s']);
+  if (!r.dealerNo) f.push(['g', 'Not in dealer list']);
+  if (r.replaces) f.push(['g', 'Replaces ' + r.replaces]);
+  return f;
+}
+function cls(v, t, m) { return v == null ? '' : v >= t ? 'good' : v >= m ? 'warn' : 'bad'; }
+function f1(v) { return v == null ? '—' : v.toFixed(1); }
+function scoreCol(v) { return v == null ? '#9aa4b6' : v >= 90 ? '#15803d' : v >= 85 ? '#65a30d' : v >= 75 ? '#d97706' : '#c0262d'; }
+function nice(iso) { if (!iso) return ''; var p = iso.slice(0, 10).split('-'), m = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; return Number(p[2]) + '-' + m[Number(p[1]) - 1] + '-' + p[0]; }
+function dayDiff(a, b) { return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 864e5); }
+
+/* ---------- render ---------- */
+function render() {
+  var S = D.settings, T = S.target, M = S.minQ;
+  var all = D.responses.filter(function (r) { return r.year === year; });
+  var valid = all.filter(function (r) { return r.status === 'Valid'; });
+  var active = D.dealers.filter(function (d) { return d.active; });
+  var respondedNo = {}; valid.forEach(function (r) { if (r.dealerNo) respondedNo[r.dealerNo] = r; });
+  var nResp = Object.keys(respondedNo).length, nTyped = valid.filter(function (r) { return !r.dealerNo; }).length;
+  var overall = rate(valid), qr = Q.map(function (q, i) { return rate(valid, i); });
+  var lowI = -1; qr.forEach(function (v, i) { if (v != null && (lowI < 0 || v < qr[lowI])) lowI = i; });
+  var below = qr.filter(function (v) { return v != null && v < M; }).length;
+  var gps = valid.filter(function (r) { return r.lat != null; }).length;
+  var flagged = valid.filter(function (r) { return flags(r).some(function (f) { return f[0] !== 'g'; }); }).length;
+  var isCur = year === S.year;
+  var daysLeft = isCur && S.until ? dayDiff(S.today, S.until) : null;
+  var html = '';
+
+  // status
+  if (isCur) {
+    var badge = S.state === 'open' ? '<span class="badge open"><i></i>Open</span>' : S.state === 'notyet' ? '<span class="badge notyet"><i></i>Not open yet</span>' : '<span class="badge closed"><i></i>Closed</span>';
+    html += '<div class="card status"><img class="qr" src="qr.png" alt="QR code"><div class="info"><div>' + badge + ' &nbsp;<b>' + year + ' survey</b> · ' + nice(S.from) + ' to ' + nice(S.until) +
+      (S.state === 'open' && daysLeft != null ? ' · <b>' + daysLeft + ' day' + (daysLeft === 1 ? '' : 's') + ' left</b>' : '') + '</div>' +
+      '<div class="link"><code>' + SURVEY_URL + '</code><button class="btn" id="copyLink">Copy link</button><a class="btn" href="poster.pdf" target="_blank">QR poster PDF (print)</a><a class="btn" href="poster.jpg" download="TVS-Dealer-Survey-QR.jpg">QR poster picture (WhatsApp)</a><a class="btn" href="./" target="_blank">Open form</a></div>' +
+      '<div class="note">Open dates, target and on/off switch are in the Settings tab of the sheet. Dealers are in the Dealers tab (add new dealers there; set Active to No to remove).</div></div></div>';
+  }
+
+  // KPIs
+  var kp = function (l, v, d, c) { return '<div class="card kpi"><div class="l">' + l + '</div><div class="v ' + (c || '') + '">' + v + '</div><div class="d">' + d + '</div></div>'; };
+  html += '<div class="grid g6 sec">' +
+    kp('Dealers responded', nResp + '<small> / ' + active.length + '</small>', (active.length ? Math.round(nResp / active.length * 100) : 0) + '% of active dealers' + (nTyped ? ' · +' + nTyped + ' not in list' : '')) +
+    kp('Overall satisfaction', overall == null ? '—' : f1(overall) + '<small>%</small>', 'Target ' + T + '% · ' + valid.length + ' valid response' + (valid.length === 1 ? '' : 's'), cls(overall, T, M)) +
+    kp('Lowest question', lowI < 0 ? '—' : f1(qr[lowI]) + '<small>%</small>', lowI < 0 ? 'No answers yet' : esc(Q[lowI]), cls(lowI < 0 ? null : qr[lowI], T, M)) +
+    kp('Questions below ' + M + '%', valid.length ? below + '<small> / 8</small>' : '—', 'New objective: none below ' + M + '%', valid.length ? (below ? 'bad' : 'good') : '') +
+    kp('With GPS location', valid.length ? Math.round(gps / valid.length * 100) + '<small>%</small>' : '—', gps + ' of ' + valid.length + ' responses', valid.length ? (gps === valid.length ? 'good' : 'warn') : '') +
+    kp('Need a check', valid.length ? flagged : '—', 'No GPS, far away or very fast', flagged ? 'warn' : '') + '</div>';
+
+  // year comparison + per question
+  var B = D.baseline, yrs = Object.keys(B).map(Number).filter(function (y) { return y < year; }).sort();
+  var bars = yrs.map(function (y) { return { y: y, v: B[y].overall, n: B[y].dealers + ' dealers', base: true }; });
+  bars.push({ y: year, v: overall, n: valid.length + ' responses', base: false });
+  html += '<div class="grid g2 sec"><div class="card"><h3>Satisfaction by question</h3><p class="cs">Score = marks received ÷ marks possible (Highly Satisfied 10, Satisfied 7, Unsatisfied 3, Highly Unsatisfied 0; Not applicable left out). Same method as the monitoring sheet TVS/QMS/CS/02.</p>' +
+    '<div class="scroll" style="max-height:none"><table class="t"><thead><tr><th>Question</th>' + yrs.map(function (y) { return '<th class="n">' + y + '</th>'; }).join('') + '<th class="n">' + year + '</th><th style="width:30%">' + year + ' answers</th></tr></thead><tbody>' +
+    Q.map(function (q, i) {
+      var cnt = ANS.map(function (a) { return valid.filter(function (r) { return r.answers[i] === a[0]; }).length; }), tot = valid.length || 1;
+      return '<tr><td>' + (i + 1) + '. ' + esc(q) + '</td>' + yrs.map(function (y) { return '<td class="n" style="color:var(--ink3)">' + f1(B[y].q[i]) + '</td>'; }).join('') +
+        '<td class="n score ' + cls(qr[i], T, M) + '">' + f1(qr[i]) + '</td><td><div class="stack" title="' + ANS.map(function (a, k) { return a[0] + ': ' + cnt[k]; }).join(' · ') + '">' +
+        ANS.map(function (a, k) { return cnt[k] ? '<i style="width:' + (cnt[k] / tot * 100) + '%;background:' + a[1] + '"></i>' : ''; }).join('') + '</div></td></tr>';
+    }).join('') + '<tr><td><b>Overall</b></td>' + yrs.map(function (y) { return '<td class="n"><b>' + f1(B[y].overall) + '</b></td>'; }).join('') + '<td class="n score ' + cls(overall, T, M) + '">' + f1(overall) + '</td><td></td></tr></tbody></table></div>' +
+    '<div class="legend">' + ANS.map(function (a) { return '<span><i style="background:' + a[1] + '"></i>' + a[0] + '</span>'; }).join('') + '<span><b class="good">≥' + T + '%</b> on target</span><span><b class="warn">' + M + '–' + T + '%</b></span><span><b class="bad">&lt;' + M + '%</b> below minimum</span></div></div>' +
+    '<div class="card"><h3>Overall score by year</h3><p class="cs">' + yrs.map(function (y) { return y + ': ' + esc(B[y].note); }).join(' · ') + '</p>' + yearChart(bars, T) + '</div></div>';
+
+  // progress over time + map
+  html += '<div class="grid g2e sec"><div class="card"><h3>Progress over time</h3><p class="cs">Dealers who have responded (cumulative) and responses per day.</p>' + progressChart(valid, S, active.length) + '</div>' +
+    '<div class="card"><h3>Where the surveys were filled in</h3><p class="cs">GPS pins, coloured by score. Click a pin to open it in Google Maps. Outline is approximate.</p>' + mapSvg(valid) + '</div></div>';
+
+  // by district
+  var dist = {};
+  active.forEach(function (d) { (dist[d.district] = dist[d.district] || { n: 0, r: 0, rows: [] }).n++; if (respondedNo[d.no]) dist[d.district].r++; });
+  valid.forEach(function (r) { (dist[r.district] = dist[r.district] || { n: 0, r: 0, rows: [] }).rows.push(r); if (!r.dealerNo) dist[r.district].r++; });
+  var dk = Object.keys(dist).sort(function (a, b) { return dist[b].n - dist[a].n || a.localeCompare(b); });
+  html += '<div class="grid g2e sec"><div class="card"><h3>Coverage by district</h3><p class="cs">Active dealers in the Dealers tab and how many have answered.</p><div class="scroll"><table class="t"><thead><tr><th>District</th><th class="n">Dealers</th><th class="n">Answered</th><th style="width:34%">Coverage</th><th class="n">Score</th></tr></thead><tbody>' +
+    dk.map(function (k) { var x = dist[k], p = x.n ? Math.min(100, x.r / x.n * 100) : 100, sc = rate(x.rows);
+      return '<tr class="click" data-dist="' + esc(k) + '"><td>' + esc(k) + '</td><td class="n">' + x.n + '</td><td class="n">' + x.r + '</td><td><div class="hbar"><i style="width:' + p + '%;background:' + (p >= 80 ? 'var(--good)' : p >= 40 ? 'var(--s)' : 'var(--blue2)') + '"></i></div></td><td class="n score ' + cls(sc, T, M) + '">' + f1(sc) + '</td></tr>'; }).join('') +
+    '</tbody></table></div></div>';
+  // not yet responded
+  var pend = {}; active.forEach(function (d) { if (!respondedNo[d.no]) (pend[d.district] = pend[d.district] || []).push(d.name); });
+  var pk = Object.keys(pend).sort();
+  html += '<div class="card"><h3>Not answered yet (' + (active.length - nResp) + ')</h3><p class="cs">Use this list to follow up by phone or WhatsApp. <button class="btn" id="copyPend" style="padding:4px 9px;font-size:12px">Copy list</button></p><div class="scroll" style="max-height:470px"><div class="dist-list">' +
+    (pk.length ? pk.map(function (k) { return '<div class="grp"><h4>' + esc(k) + ' (' + pend[k].length + ')</h4><ul>' + pend[k].map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>'; }).join('') : '<p>Every active dealer has answered.</p>') +
+    '</div></div></div></div>';
+
+  // responses table
+  html += '<div class="card sec"><h3>Responses</h3><p class="cs">Click a row for the full answer. Only <b>Valid</b> responses count in the scores; mark tests or doubtful ones as Test / Excluded (the sheet keeps everything).</p>' +
+    '<div class="tools"><input id="fq" placeholder="Search dealer, name, mobile, ref…" value="' + esc(filt.q) + '"><select id="fs">' + ['Valid', 'All', 'Test', 'Excluded', 'Superseded'].map(function (s) { return '<option' + (filt.status === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select>' +
+    '<select id="fd"><option value="">All districts</option>' + dk.map(function (k) { return '<option' + (filt.dist === k ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('') + '</select></div>' +
+    '<div class="scroll" id="rtab"></div></div>';
+
+  // comments
+  var cm = valid.filter(function (r) { return r.suggestion; }).sort(function (a, b) { return b.time.localeCompare(a.time); });
+  html += '<div class="card sec"><h3>Dealer suggestions (' + cm.length + ')</h3><p class="cs">Read these for the action plan on the two lowest questions (new objective).</p><div class="comments">' +
+    (cm.length ? cm.map(function (r) { return '<div class="cm">' + esc(r.suggestion) + '<div class="m">' + esc(r.dealer || r.typed) + ' · ' + esc(r.district) + ' · ' + esc(r.rep) + ' · ' + nice(r.time) + ' · score ' + f1(r.score) + '%</div></div>'; }).join('') : '<p style="color:var(--ink3);margin:0">No suggestions yet.</p>') + '</div></div>';
+
+  $('main').innerHTML = html;
+  renderTable();
+  var cl = $('copyLink'); if (cl) cl.addEventListener('click', function () { copy(SURVEY_URL); });
+  $('copyPend').addEventListener('click', function () { copy(pk.map(function (k) { return k + '\n' + pend[k].map(function (n) { return '  - ' + n; }).join('\n'); }).join('\n')); });
+  $('fq').addEventListener('input', function () { filt.q = this.value; renderTable(); });
+  $('fs').addEventListener('change', function () { filt.status = this.value; renderTable(); });
+  $('fd').addEventListener('change', function () { filt.dist = this.value; renderTable(); });
+  document.querySelectorAll('tr[data-dist]').forEach(function (tr) { tr.addEventListener('click', function () { filt.dist = tr.getAttribute('data-dist'); $('fd').value = filt.dist; renderTable(); $('rtab').scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
+}
+function copy(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast('Copied'); }, function () { prompt('Copy:', t); }); }
+
+function rowsFiltered() {
+  var q = filt.q.trim().toLowerCase();
+  return D.responses.filter(function (r) {
+    if (r.year !== year) return false;
+    if (filt.status !== 'All' && r.status !== filt.status) return false;
+    if (filt.dist && r.district !== filt.dist) return false;
+    if (q && [r.ref, r.dealer, r.typed, r.rep, r.mobile, r.district, r.email].join(' ').toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  }).sort(function (a, b) { return b.time.localeCompare(a.time); });
+}
+function renderTable() {
+  var rows = rowsFiltered();
+  $('rtab').innerHTML = rows.length ? '<table class="t"><thead><tr><th>Ref</th><th>Submitted</th><th>Dealer</th><th>District</th><th>Answered by</th><th>Mobile</th><th class="n">Score</th><th>Checks</th><th>Status</th></tr></thead><tbody>' +
+    rows.map(function (r) {
+      var f = flags(r);
+      return '<tr class="click' + (r.status !== 'Valid' ? ' dim' : '') + '" data-ref="' + esc(r.ref) + '"><td><b>' + esc(r.ref) + '</b></td><td style="white-space:nowrap">' + esc(r.time.slice(0, 16)) + '</td><td>' + esc(r.dealer || r.typed) + '</td><td>' + esc(r.district) + '</td><td>' + esc(r.rep) + '<br><span style="color:var(--ink3);font-size:12px">' + esc(r.designation) + '</span></td><td>' + esc(r.mobile) + '</td>' +
+        '<td class="n score" style="color:' + scoreCol(r.score) + '">' + f1(r.score) + '</td><td>' + (f.length ? f.map(function (x) { return '<span class="flag ' + x[0] + '">' + esc(x[1]) + '</span>'; }).join('') : '<span class="flag ok">OK</span>') + '</td><td>' + esc(r.status) + '</td></tr>';
+    }).join('') + '</tbody></table>' : '<p style="color:var(--ink3)">No responses match.</p>';
+  document.querySelectorAll('tr[data-ref]').forEach(function (tr) { tr.addEventListener('click', function () { openRow(tr.getAttribute('data-ref')); }); });
+}
+
+function openRow(ref) {
+  var r = D.responses.filter(function (x) { return x.ref === ref; })[0]; if (!r) return;
+  var f = flags(r), col = function (a) { var c = ANS.filter(function (x) { return x[0] === a; })[0]; return c ? c[1] : 'var(--na)'; };
+  var h = '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0;font-size:18px">' + esc(r.ref) + '</h3><button class="btn" id="dclose">Close</button></div>' +
+    '<p style="color:var(--ink3);margin:4px 0 14px">' + esc(r.time) + ' · ' + esc(LANG[r.lang] || r.lang) + ' · status <b>' + esc(r.status) + '</b></p>' +
+    '<div style="margin-bottom:12px">' + (f.length ? f.map(function (x) { return '<span class="flag ' + x[0] + '">' + esc(x[1]) + '</span>'; }).join('') : '<span class="flag ok">No checks raised</span>') + '</div>' +
+    '<div class="kv"><div>Dealer</div><div><b>' + esc(r.dealer || r.typed) + '</b>' + (r.dealerNo ? ' (' + esc(r.dealerNo) + ')' : ' <i>(typed, not in list)</i>') + '</div><div>District</div><div>' + esc(r.district) + '</div>' +
+    '<div>Answered by</div><div>' + esc(r.rep) + ' · ' + esc(r.designation) + '</div><div>Mobile</div><div><a href="tel:' + esc(r.mobile) + '">' + esc(r.mobile) + '</a> · <a target="_blank" rel="noopener" href="https://wa.me/94' + esc(String(r.mobile).replace(/^(\+?94|0)/, '')) + '">WhatsApp</a></div>' +
+    (r.email ? '<div>Email</div><div>' + esc(r.email) + '</div>' : '') + '<div>Why TVS</div><div>' + esc(r.reasons) + (r.other ? ' — ' + esc(r.other) : '') + '</div>' +
+    '<div>Location</div><div>' + (r.lat != null ? '<a target="_blank" rel="noopener" href="https://www.google.com/maps?q=' + r.lat + ',' + r.lng + '">' + r.lat.toFixed(5) + ', ' + r.lng.toFixed(5) + '</a> (±' + esc(r.acc) + ' m)' : esc(r.loc)) + '</div>' +
+    '<div>Time to fill</div><div>' + (r.secs != null ? Math.floor(r.secs / 60) + ' min ' + (r.secs % 60) + ' s' : '—') + '</div><div>Device</div><div style="font-size:12px;color:var(--ink3)">' + esc(r.device) + '</div>' +
+    (r.note ? '<div>Admin note</div><div>' + esc(r.note) + '</div>' : '') + '</div>' +
+    '<h4 style="margin:18px 0 8px">Answers · score <span style="color:' + scoreCol(r.score) + '">' + f1(r.score) + '%</span></h4><table class="t">' +
+    Q.map(function (q, i) { return '<tr><td>' + (i + 1) + '. ' + esc(q) + '</td><td><span class="pill" style="background:' + col(r.answers[i]) + ';color:#fff">' + esc(r.answers[i]) + '</span></td></tr>'; }).join('') + '</table>' +
+    (r.suggestion ? '<h4 style="margin:18px 0 8px">Suggestion</h4><div class="cm">' + esc(r.suggestion) + '</div>' : '') +
+    (D.view ? '' : '<h4 style="margin:20px 0 8px">Mark this response</h4><input id="mnote" placeholder="Reason (optional)" style="width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:8px">' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap">' + ['Valid', 'Test', 'Excluded'].map(function (s) { return '<button class="btn' + (r.status === s ? ' primary' : '') + '" data-mark="' + s + '">' + s + '</button>'; }).join('') + '</div>');
+  $('dpane').innerHTML = h; $('drawer').classList.remove('hide');
+  $('dclose').addEventListener('click', closeDrawer);
+  document.querySelectorAll('[data-mark]').forEach(function (b) { b.addEventListener('click', function () {
+    b.disabled = true;
+    post({ action: 'surveyMark', token: sess.token, ref: r.ref, status: b.getAttribute('data-mark'), note: $('mnote').value }).then(function (x) {
+      if (!x.ok) { toast(x.error || 'Failed'); b.disabled = false; return; }
+      toast('Saved'); closeDrawer(); load();
+    });
+  }); });
+}
+function closeDrawer() { $('drawer').classList.add('hide'); }
+$('drawer').addEventListener('click', function (e) { if (e.target.id === 'drawer') closeDrawer(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
+
+/* ---------- charts (plain SVG, no external libraries) ---------- */
+function yearChart(bars, target) {
+  var W = 460, H = 250, L = 34, Bm = 34, top = 18, lo = 60, hi = 100, n = bars.length, bw = Math.min(70, (W - L - 20) / n * .55);
+  var y = function (v) { return top + (hi - Math.max(lo, Math.min(hi, v))) / (hi - lo) * (H - top - Bm); };
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Overall score by year">';
+  [60, 70, 80, 90, 100].forEach(function (g) { s += '<line x1="' + L + '" x2="' + (W - 6) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="#eef1f6"/><text x="' + (L - 6) + '" y="' + (y(g) + 4) + '" font-size="11" fill="#7a859b" text-anchor="end">' + g + '</text>'; });
+  bars.forEach(function (b, i) {
+    var cx = L + (W - L - 10) / n * (i + .5), x = cx - bw / 2;
+    if (b.v != null) s += '<rect x="' + x + '" y="' + y(b.v) + '" width="' + bw + '" height="' + (H - Bm - y(b.v)) + '" rx="6" fill="' + (b.base ? '#b9c6e0' : scoreCol(b.v)) + '"/><text x="' + cx + '" y="' + (y(b.v) - 6) + '" font-size="13" font-weight="700" text-anchor="middle" fill="#14213d">' + b.v.toFixed(1) + '%</text>';
+    else s += '<text x="' + cx + '" y="' + (H - Bm - 10) + '" font-size="12" text-anchor="middle" fill="#7a859b">no data yet</text>';
+    s += '<text x="' + cx + '" y="' + (H - Bm + 16) + '" font-size="12.5" font-weight="700" text-anchor="middle" fill="#14213d">' + b.y + '</text><text x="' + cx + '" y="' + (H - Bm + 29) + '" font-size="10.5" text-anchor="middle" fill="#7a859b">' + esc(b.n) + '</text>';
+  });
+  s += '<line x1="' + L + '" x2="' + (W - 6) + '" y1="' + y(target) + '" y2="' + y(target) + '" stroke="#c0262d" stroke-dasharray="5 4" stroke-width="1.5"/><text x="' + (W - 8) + '" y="' + (y(target) - 5) + '" font-size="11" font-weight="700" text-anchor="end" fill="#c0262d">Target ' + target + '%</text>';
+  return s + '</svg>';
+}
+function progressChart(valid, S, total) {
+  var days = [];
+  var times = valid.map(function (r) { return r.time.slice(0, 10); }).sort();
+  var from = S.from && year === S.year ? S.from : times[0], to = year === S.year ? (S.today < S.until ? S.today : S.until) : times[times.length - 1];
+  if (!from || !to) return '<p style="color:var(--ink3)">No responses yet.</p>';
+  if (times.length && times[0] < from) from = times[0];
+  var d0 = new Date(from + 'T00:00:00'), n = Math.max(1, dayDiff(from, to) + 1);
+  for (var i = 0; i < n && i < 400; i++) { var d = new Date(d0.getTime() + i * 864e5); days.push(d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2)); }
+  var per = days.map(function (dd) { return times.filter(function (t) { return t === dd; }).length; });
+  var seen = {}, cum = days.map(function (dd) { valid.forEach(function (r) { if (r.time.slice(0, 10) <= dd) seen[r.dealerNo || r.typed] = 1; }); return Object.keys(seen).length; });
+  var W = 520, H = 240, L = 34, R = 10, top = 14, Bm = 30, mx = Math.max(total || 1, cum[cum.length - 1] || 1), pm = Math.max(1, Math.max.apply(null, per));
+  var x = function (i) { return L + (W - L - R) * (n === 1 ? .5 : i / (n - 1)); }, y = function (v) { return top + (1 - v / mx) * (H - top - Bm); };
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Responses over time">';
+  [0, .25, .5, .75, 1].forEach(function (g) { var v = Math.round(mx * g); s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#eef1f6"/><text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" font-size="11" fill="#7a859b" text-anchor="end">' + v + '</text>'; });
+  var bw = Math.max(2, (W - L - R) / n * .6);
+  per.forEach(function (p, i) { if (p) { var h = p / pm * (H - top - Bm) * .35; s += '<rect x="' + (x(i) - bw / 2) + '" y="' + (H - Bm - h) + '" width="' + bw + '" height="' + h + '" fill="#b9c6e0" rx="2"><title>' + days[i] + ': ' + p + ' response(s)</title></rect>'; } });
+  s += '<polyline fill="none" stroke="#1f4fae" stroke-width="2.5" stroke-linejoin="round" points="' + cum.map(function (c, i) { return x(i) + ',' + y(c); }).join(' ') + '"/>';
+  s += '<circle cx="' + x(n - 1) + '" cy="' + y(cum[n - 1]) + '" r="4" fill="#1f4fae"/><text x="' + Math.min(x(n - 1), W - 60) + '" y="' + (y(cum[n - 1]) - 9) + '" font-size="12" font-weight="700" fill="#1f4fae">' + cum[n - 1] + ' dealers</text>';
+  if (total) s += '<text x="' + (W - R) + '" y="' + (y(total) + 14) + '" font-size="11" text-anchor="end" fill="#7a859b">' + total + ' active dealers</text>';
+  var lab = [0, Math.floor((n - 1) / 2), n - 1].filter(function (v, i, a) { return a.indexOf(v) === i; });
+  lab.forEach(function (i) { s += '<text x="' + x(i) + '" y="' + (H - 10) + '" font-size="11" fill="#7a859b" text-anchor="' + (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') + '">' + nice(days[i]) + '</text>'; });
+  return s + '</svg><div class="legend"><span><i style="background:#1f4fae"></i>Dealers responded (cumulative)</span><span><i style="background:#b9c6e0"></i>Responses that day</span></div>';
+}
+function mapSvg(valid) {
+  var W = 300, H = 440, lng0 = 79.55, lng1 = 82.0, lat0 = 5.8, lat1 = 9.95;
+  var px = function (lng) { return (lng - lng0) / (lng1 - lng0) * W; }, py = function (lat) { return (lat1 - lat) / (lat1 - lat0) * H; };
+  var s = '<div style="display:flex;justify-content:center"><svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:330px" role="img" aria-label="Map of Sri Lanka with survey locations">';
+  s += '<polygon points="' + COAST.map(function (c) { return px(c[1]) + ',' + py(c[0]); }).join(' ') + '" fill="#eef2f9" stroke="#b9c6e0" stroke-width="1.5" stroke-linejoin="round"/>';
+  Object.keys(DC).forEach(function (k) { var c = DC[k]; s += '<circle cx="' + px(c[1]) + '" cy="' + py(c[0]) + '" r="1.8" fill="#b9c6e0"/><text x="' + (px(c[1]) + 4) + '" y="' + (py(c[0]) + 3) + '" font-size="8" fill="#9aa4b6">' + esc(k) + '</text>'; });
+  valid.filter(function (r) { return r.lat != null; }).forEach(function (r) {
+    s += '<a href="https://www.google.com/maps?q=' + r.lat + ',' + r.lng + '" target="_blank"><circle cx="' + px(r.lng) + '" cy="' + py(r.lat) + '" r="6" fill="' + scoreCol(r.score) + '" stroke="#fff" stroke-width="1.5" opacity=".9"><title>' + esc((r.dealer || r.typed) + ' · ' + r.district + ' · ' + f1(r.score) + '%') + '</title></circle></a>';
+  });
+  s += '</svg></div><div class="legend" style="justify-content:center"><span><i style="background:#15803d"></i>≥90%</span><span><i style="background:#65a30d"></i>85–90%</span><span><i style="background:#d97706"></i>75–85%</span><span><i style="background:#c0262d"></i>&lt;75%</span></div>';
+  var no = valid.filter(function (r) { return r.lat == null; }).length;
+  if (no) s += '<p class="note" style="text-align:center">' + no + ' response' + (no === 1 ? '' : 's') + ' without GPS (not shown).</p>';
+  return s;
+}
+
+/* ---------- CSV ---------- */
+$('csv').addEventListener('click', function () {
+  if (!D) return;
+  var head = ['Ref', 'Submitted', 'Status', 'Language', 'District', 'Dealer No.', 'Dealer', 'Representative', 'Designation', 'Mobile', 'Email', 'Why TVS', 'Other reason']
+    .concat(Q.map(function (q, i) { return 'Q' + (i + 1) + ' ' + q; })).concat(['Score %', 'Suggestion', 'Latitude', 'Longitude', 'Accuracy m', 'Location', 'Seconds', 'Checks']);
+  var rows = rowsFiltered().map(function (r) {
+    return [r.ref, r.time, r.status, LANG[r.lang] || r.lang, r.district, r.dealerNo, r.dealer || r.typed, r.rep, r.designation, r.mobile, r.email, r.reasons, r.other]
+      .concat(r.answers).concat([r.score, r.suggestion, r.lat, r.lng, r.acc, r.loc, r.secs, flags(r).map(function (f) { return f[1]; }).join('; ')]);
+  });
+  var csv = [head].concat(rows).map(function (row) { return row.map(function (v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\r\n');
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' })); a.download = 'dealer-survey-' + year + '.csv'; a.click();
+});
+
+if (sess) start();
+})();
+</script>
+</body>
+</html>

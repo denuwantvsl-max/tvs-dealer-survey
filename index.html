@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16397f">
+<meta name="robots" content="noindex">
+<title>Dealer Satisfaction Survey — TVS Lanka (Pvt) Ltd</title>
+<link rel="icon" href="tvs-logo.jpg">
+<style>
+:root{--blue:#16397f;--blue2:#1f4fae;--blue-soft:#eaf0fb;--red:#d22630;--ink:#14213d;--ink2:#4a5670;--ink3:#7a859b;--line:#dfe4ee;--bg:#f3f5fa;--card:#fff;
+--hs:#15803d;--hs-bg:#e8f6ed;--s:#4d9a2a;--s-bg:#f0f8e6;--u:#c27c0e;--u-bg:#fdf4e2;--hu:#c0262d;--hu-bg:#fdecec;--radius:16px;
+font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans","Noto Sans Sinhala","Iskoola Pota","Noto Sans Tamil","Latha",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{min-height:100vh;display:flex;flex-direction:column;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue2)}
+/* header */
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top-in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.top img{width:42px;height:42px;border-radius:10px;object-fit:contain;flex:none}
+.brand{flex:1;min-width:0;line-height:1.25}
+.brand b{display:block;font-size:15px;color:var(--blue);letter-spacing:.2px}
+.brand span{display:block;font-size:12px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.langs{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.langs button{border:0;background:none;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;min-width:38px}
+.langs button.on{background:var(--blue);color:#fff}
+.bar{height:4px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue2),var(--red));transition:width .35s}
+/* layout */
+main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:18px 16px 120px}
+.steps{display:flex;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.steps li{flex:1;text-align:center;font-size:11.5px;color:var(--ink3);font-weight:600}
+.steps li i{display:flex;align-items:center;justify-content:center;width:26px;height:26px;margin:0 auto 4px;border-radius:50%;background:#fff;border:2px solid var(--line);font-style:normal;font-size:12px;color:var(--ink3)}
+.steps li.on{color:var(--blue)} .steps li.on i{border-color:var(--blue);color:var(--blue)}
+.steps li.done i{background:var(--blue);border-color:var(--blue);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;box-shadow:0 1px 2px rgba(20,33,61,.04),0 8px 24px rgba(20,33,61,.05)}
+.card+.card{margin-top:14px}
+h1{font-size:22px;margin:0 0 6px;line-height:1.3;color:var(--ink)}
+h2{font-size:19px;margin:0 0 4px;line-height:1.35}
+.sub{margin:0 0 18px;color:var(--ink2);font-size:14.5px;line-height:1.5}
+.page{display:none;animation:fade .25s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* welcome */
+.hero{background:linear-gradient(135deg,var(--blue) 0%,var(--blue2) 70%);color:#fff;border-radius:var(--radius);padding:22px 20px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero .yr{display:inline-block;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;letter-spacing:.4px;margin-bottom:10px}
+.hero h1{color:#fff;font-size:24px}
+.hero p{margin:0;opacity:.9;font-size:14px}
+.letter{font-size:14.5px;line-height:1.65;color:var(--ink2)}
+.letter p{margin:0 0 10px}
+.letter .sign{color:var(--ink);font-weight:600;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.chip{display:flex;align-items:center;gap:6px;background:var(--blue-soft);color:var(--blue);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+.chip svg{width:15px;height:15px}
+.langpick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.langpick button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px 6px;cursor:pointer;font-size:16px;font-weight:700;color:var(--ink)}
+.langpick button small{display:block;font-size:11.5px;font-weight:500;color:var(--ink3);margin-top:3px}
+.langpick button.on{border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
+.notice{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;margin:0 0 14px;display:flex;gap:10px;align-items:flex-start}
+.notice.info{background:var(--blue-soft);color:var(--blue)}
+.notice.warn{background:var(--u-bg);color:#7a4d06}
+.notice.err{background:var(--hu-bg);color:#8d1a20}
+.notice.ok{background:var(--hs-bg);color:#11602f}
+.notice button{margin-left:auto;flex:none}
+/* fields */
+.field{margin:0 0 16px}
+.field>label,.lbl{display:block;font-weight:600;font-size:14.5px;margin:0 0 6px}
+.req{color:var(--red);margin-left:2px}
+.hint{font-size:12.5px;color:var(--ink3);margin-top:5px}
+.input,select.input,textarea.input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;font-size:16px;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s;appearance:none;-webkit-appearance:none}
+select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237a859b' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.input:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(31,79,174,.14)}
+textarea.input{min-height:110px;resize:vertical;line-height:1.5}
+.field.bad .input,.field.bad .dlist,.bad-box{border-color:var(--hu)!important;box-shadow:0 0 0 3px rgba(192,38,45,.1)}
+.err-msg{display:none;color:var(--hu);font-size:13px;margin-top:6px;font-weight:600}
+.field.bad .err-msg,.qcard.bad .err-msg,.block.bad .err-msg{display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row2{grid-template-columns:1fr}}
+/* dealer list */
+.dsearch{position:relative}
+.dsearch svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--ink3)}
+.dsearch .input{padding-left:38px}
+.dlist{margin-top:8px;border:1.5px solid var(--line);border-radius:12px;max-height:290px;overflow:auto;background:#fff}
+.dlist label{display:flex;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid #eef1f6;cursor:pointer;font-size:14.5px;line-height:1.35}
+.dlist label:last-child{border-bottom:0}
+.dlist label:hover{background:#f8faff}
+.dlist input{position:absolute;opacity:0;pointer-events:none}
+.dlist .dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #c4cbd9;display:flex;align-items:center;justify-content:center}
+.dlist input:checked+.dot{border-color:var(--blue);background:var(--blue);box-shadow:inset 0 0 0 3px #fff}
+.dlist input:checked~span{font-weight:700;color:var(--blue)}
+.dlist .empty{padding:14px;color:var(--ink3);font-size:14px}
+.chosen{display:none;margin-top:8px;background:var(--hs-bg);color:#11602f;border-radius:10px;padding:9px 12px;font-size:13.5px;font-weight:600}
+.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14.5px;line-height:1.45;padding:2px 0}
+.check input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--blue)}
+/* reasons */
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s;font-size:15px;line-height:1.4}
+.opt input{width:20px;height:20px;flex:none;accent-color:var(--blue);margin:0}
+.opt:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.opt .ic{flex:none;width:34px;height:34px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--blue)}
+.opt .ic svg{width:19px;height:19px}
+.block.bad .opts .opt{border-color:#f0b8bb}
+/* rating */
+.qcount{position:sticky;top:76px;z-index:5;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:0 0 12px;font-size:13.5px;font-weight:600;color:var(--ink2);box-shadow:0 4px 14px rgba(20,33,61,.06)}
+.qcount .mini{flex:1;height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.qcount .mini i{display:block;height:100%;background:var(--hs);width:0;transition:width .3s}
+.qcard{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 12px;transition:border-color .2s}
+.qcard.done{border-color:#cfe3d6}
+.qcard.bad{border-color:var(--hu);box-shadow:0 0 0 3px rgba(192,38,45,.08)}
+.qhead{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.qno{flex:none;width:28px;height:28px;border-radius:8px;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.qcard.done .qno{background:var(--hs);color:#fff}
+.qtext{font-size:15.5px;font-weight:600;line-height:1.45}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.scale label{position:relative;cursor:pointer}
+.scale input{position:absolute;opacity:0}
+.scale span{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 4px 9px;font-size:12px;font-weight:600;line-height:1.25;color:var(--ink2);min-height:84px;justify-content:flex-start;transition:all .15s;background:#fff}
+.scale svg{width:30px;height:30px;flex:none}
+.scale label:hover span{border-color:#b9c3d6}
+.scale input:focus-visible+span{box-shadow:0 0 0 3px rgba(31,79,174,.25)}
+.scale .hs input:checked+span{border-color:var(--hs);background:var(--hs-bg);color:var(--hs)}
+.scale .s input:checked+span{border-color:var(--s);background:var(--s-bg);color:var(--s)}
+.scale .u input:checked+span{border-color:var(--u);background:var(--u-bg);color:var(--u)}
+.scale .hu input:checked+span{border-color:var(--hu);background:var(--hu-bg);color:var(--hu)}
+.na{margin-top:9px;display:flex;justify-content:flex-end}
+.na label{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink3);cursor:pointer;padding:4px 8px;border-radius:8px;border:1px dashed transparent}
+.na input{accent-color:var(--ink2)}
+.na label:has(input:checked){border-color:#b9c3d6;color:var(--ink);background:var(--bg);font-weight:600}
+@media(max-width:400px){.scale span{font-size:11px;padding:9px 2px}.scale svg{width:26px;height:26px}}
+/* location */
+.loc{border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.loc-head{display:flex;gap:12px;align-items:flex-start;padding:14px}
+.loc-ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center}
+.loc-ic svg{width:22px;height:22px}
+.loc.ok .loc-ic{background:var(--hs-bg);color:var(--hs)}
+.loc.no .loc-ic{background:var(--u-bg);color:var(--u)}
+.loc-t{font-weight:700;font-size:15px;margin-bottom:3px}
+.loc-d{font-size:13.5px;color:var(--ink2);line-height:1.5}
+.loc-st{font-size:13.5px;font-weight:600;margin-top:8px}
+.loc-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.map{display:none;height:220px;border-top:1px solid var(--line);position:relative;background:#e9eef5}
+.map iframe{width:100%;height:100%;border:0}
+.map .coords{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.94);border-radius:8px;padding:4px 8px;font-size:12px;font-weight:600;color:var(--ink2)}
+.loc.ok .map{display:block}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* review */
+.rev{width:100%;border-collapse:collapse;font-size:14px}
+.rev td{padding:8px 0;border-bottom:1px solid #eef1f6;vertical-align:top;line-height:1.45}
+.rev td:first-child{color:var(--ink3);width:38%;padding-right:10px}
+.rev tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.pill.HS{background:var(--hs-bg);color:var(--hs)}.pill.S{background:var(--s-bg);color:var(--s)}.pill.U{background:var(--u-bg);color:var(--u)}.pill.HU{background:var(--hu-bg);color:var(--hu)}.pill.NA{background:var(--bg);color:var(--ink3)}
+.linkbtn{border:0;background:none;color:var(--blue2);font-weight:600;cursor:pointer;padding:0;font-size:13px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 20px;font-weight:700;font-size:15.5px;cursor:pointer;transition:transform .05s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{background:#0f2d68}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.small{padding:9px 13px;font-size:13.5px;border-radius:10px}
+.btn.go{background:var(--hs);color:#fff}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn svg{width:18px;height:18px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.nav-in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.nav .btn.primary,.nav .btn.go{flex:1}
+.nav .msg{display:none}
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(20px);background:#1d2740;color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:all .25s;z-index:40;max-width:calc(100% - 32px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+/* thanks */
+.thanks{text-align:center;padding:34px 22px}
+.tick{width:74px;height:74px;border-radius:50%;background:var(--hs-bg);color:var(--hs);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.tick svg{width:40px;height:40px}
+.ref{display:inline-block;margin:16px 0 6px;background:var(--bg);border:1px dashed #b9c3d6;border-radius:12px;padding:10px 18px;font-size:20px;font-weight:800;letter-spacing:1px;color:var(--blue)}
+.foot{text-align:center;font-size:12px;color:var(--ink3);padding:18px 16px 0;line-height:1.6}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.state{text-align:center;padding:40px 20px}
+.state svg{width:52px;height:52px;color:var(--ink3);margin-bottom:10px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <img src="tvs-logo.jpg" alt="TVS">
+    <div class="brand"><b>TVS Lanka (Pvt) Ltd</b><span data-t="plant"></span></div>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button><button type="button" data-lang="si">සිං</button><button type="button" data-lang="ta">தமி</button>
+    </div>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+</header>
+
+<main id="app">
+  <ol class="steps" id="steps"></ol>
+
+  <!-- loading / closed states -->
+  <section class="page on" id="p-load"><div class="card state"><span class="spin" style="width:28px;height:28px;color:var(--blue)"></span></div></section>
+  <section class="page" id="p-state"><div class="card state" id="stateBox"></div></section>
+
+  <!-- 0 welcome -->
+  <section class="page" id="p0">
+    <div class="hero">
+      <div class="yr" id="yrTag"></div>
+      <h1 data-t="title"></h1>
+      <p data-t="plant"></p>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="letter">
+        <p data-t="dear" style="color:var(--ink);font-weight:600"></p>
+        <p data-t="letter"></p>
+        <p class="sign"><span data-t="sincerely"></span><br><span data-t="mp"></span></p>
+      </div>
+      <div class="chips">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="chipTime"></span></span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span data-t="chipQ"></span></span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg><span data-t="chipTeam"></span></span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="lbl" data-t="chooseLang"></div>
+      <div class="langpick">
+        <button type="button" data-lang="en">English<small>English</small></button>
+        <button type="button" data-lang="si">සිංහල<small>Sinhala</small></button>
+        <button type="button" data-lang="ta">தமிழ்<small>Tamil</small></button>
+      </div>
+      <p class="hint" id="openUntil" style="margin-top:14px"></p>
+    </div>
+    <div id="draftNote"></div>
+  </section>
+
+  <!-- 1 dealership -->
+  <section class="page" id="p1">
+    <div class="card">
+      <h2 data-t="s1h"></h2>
+      <p class="sub" data-t="s1s"></p>
+      <div class="field" id="f-district">
+        <label for="district"><span data-t="district"></span><span class="req">*</span></label>
+        <select class="input" id="district"><option value="" data-t="chooseDistrict"></option></select>
+        <div class="err-msg" data-t="eRequired"></div>
+      </div>
+      <div class="field" id="f-dealer">
+        <div class="lbl"><span data-t="dealer"></span><span class="req">*</span></div>
+        <div class="dsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input class="input" id="dsearch" type="search" autocomplete="off" data-tp="searchDealer"></div>
+        <div class="dlist" id="dlist" role="radiogroup"></div>
+        <div class="chosen" id="chosen"></div>
+        <label class="check" style="margin-top:12px"><input type="checkbox" id="notInList"><span data-t="notInList"></span></label>
+        <input class="input" id="dealerTyped" style="display:none;margin-top:10px" maxlength="150" autocomplete="organization" data-tp="typeDealer">
+        <div class="err-msg" data-t="ePickDealer"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 data-t="s1b"></h2>
+      <p class="sub" data-t="s1bs"></p>
+      <div class="row2">
+        <div class="field" id="f-rep">
+          <label for="rep"><span data-t="rep"></span><span class="req">*</span></label>
+          <input class="input" id="rep" maxlength="100" autocomplete="name">
+          <div class="err-msg" data-t="eRequired"></div>
+        </div>
+        <div class="field" id="f-designation">
+          <label for="designation"><span data-t="designation"></span><span class="req">*</span></label>
+          <select class="input" id="designation"><option value="" data-t="choose"></option></select>
+          <div class="err-msg" data-t="eRequired"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field" id="f-mobile">
+          <label for="mobile"><span data-t="mobile"></span><span class="req">*</span></label>
+          <input class="input" id="mobile" type="tel" inputmode="tel" maxlength="15" autocomplete="tel" placeholder="07X XXX XXXX">
+          <div class="hint" data-t="mobileHint"></div>
+          <div class="err-msg" data-t="eMobile"></div>
+        </div>
+        <div class="field" id="f-email">
+          <label for="email" data-t="email"></label>
+          <input class="input" id="email" type="email" inputmode="email" maxlength="120" autocomplete="email">
+          <div class="err-msg" data-t="eEmail"></div>
+        </div>
+      </div>
+      <p class="hint" style="margin:0"><span class="req">*</span> <span data-t="reqNote"></span></p>
+    </div>
+  </section>
+
+  <!-- 2 why TVS -->
+  <section class="page" id="p2">
+    <div class="card block" id="f-reasons">
+      <h2 data-t="s2h"></h2>
+      <p class="sub" data-t="s2s"></p>
+      <div class="opts" id="reasons"></div>
+      <input class="input" id="otherReason" style="display:none;margin-top:10px" maxlength="300" data-tp="otherReason">
+      <div class="err-msg" id="reasonsErr" data-t="eReasons" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- 3 rating -->
+  <section class="page" id="p3">
+    <div class="card" style="padding-bottom:14px">
+      <h2 data-t="s3h"></h2>
+      <p class="sub" data-t="s3s" style="margin-bottom:6px"></p>
+    </div>
+    <div style="height:12px"></div>
+    <div class="qcount"><span id="qcountTxt"></span><span class="mini"><i id="qmini"></i></span></div>
+    <div id="questions"></div>
+  </section>
+
+  <!-- 4 finish -->
+  <section class="page" id="p4">
+    <div class="card">
+      <h2 data-t="s4h"></h2>
+      <p class="sub" data-t="s4s"></p>
+      <div class="field">
+        <label for="suggestion" data-t="suggestion"></label>
+        <textarea class="input" id="suggestion" maxlength="1500" data-tp="suggestionPh"></textarea>
+      </div>
+      <div class="block" id="f-loc">
+        <div class="lbl"><span data-t="locTitle"></span><span class="req">*</span></div>
+        <div class="loc" id="loc">
+          <div class="loc-head">
+            <div class="loc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+            <div style="flex:1;min-width:0">
+              <div class="loc-d" data-t="locWhy"></div>
+              <div class="loc-st" id="locSt"></div>
+              <div class="loc-act" id="locAct"></div>
+            </div>
+          </div>
+          <div class="map" id="map"></div>
+        </div>
+        <div class="err-msg" data-t="eLoc"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 data-t="review" style="margin-bottom:10px"></h2>
+      <table class="rev" id="rev"></table>
+    </div>
+    <div class="card block" id="f-confirm">
+      <label class="check"><input type="checkbox" id="confirm"><span data-t="confirm"></span></label>
+      <div class="err-msg" data-t="eConfirm"></div>
+    </div>
+    <div class="hp" aria-hidden="true"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
+  </section>
+
+  <!-- 5 thanks -->
+  <section class="page" id="p5">
+    <div class="card thanks">
+      <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h1 data-t="thanksH"></h1>
+      <p class="sub" data-t="thanksB" style="max-width:520px;margin:8px auto 0"></p>
+      <div class="ref" id="refNo"></div>
+      <div class="hint" data-t="refLabel"></div>
+      <div class="notice info" id="replacedNote" style="display:none;margin:16px auto 0;max-width:520px;text-align:left"><span data-t="replaced"></span></div>
+    </div>
+  </section>
+
+  <p class="foot"><span data-t="privacy"></span><br>TVS/QMS/CSR/01 · ISO 9001:2015</p>
+</main>
+
+<nav class="nav" id="nav">
+  <div class="nav-in">
+    <button type="button" class="btn ghost" id="backBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg><span data-t="back"></span></button>
+    <button type="button" class="btn primary" id="nextBtn"><span id="nextTxt"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+'use strict';
+var API = 'https://script.google.com/macros/s/AKfycbxqYe1v3W4KRSIdolJx6gSwl8X5efK9eaK_THWYL55H6sTrdy7Cd-HVAk3pGG1rTebzKg/exec';
+var DRAFT = 'tvsDealerSurveyDraft', LANGKEY = 'tvsDealerSurveyLang';
+
+var T = {
+en: {
+  plant: 'Vehicle Assembly Complex – Horana', title: 'Dealer Satisfaction Survey', survey: 'Survey',
+  dear: 'Dear Valued Dealer,',
+  letter: 'As the Managing Partner of TVS Lanka (Pvt) Ltd I want to thank you for allowing us to serve you. Please take a few minutes to give your feedback about our service. The information you provide will help us to understand how we can further improve our service. We appreciate your business and want to make sure that we meet your expectations.',
+  sincerely: 'Sincerely,', mp: 'Managing Partner – TVS Lanka (Pvt) Ltd',
+  chipTime: 'About 3 minutes', chipQ: '8 short questions', chipTeam: 'Goes straight to our quality team',
+  chooseLang: 'Choose your language', openUntil: 'This survey is open until {d}.',
+  start: 'Start survey', next: 'Next', back: 'Back', submit: 'Submit survey', sending: 'Sending…',
+  stepNames: ['Start', 'Dealership', 'Why TVS', 'Rating', 'Finish'],
+  s1h: 'Your dealership', s1s: 'Select your district, then find your dealership in the list.',
+  district: 'District', chooseDistrict: 'Select your district', dealer: 'Dealership name',
+  searchDealer: 'Search your dealership…', pickDistrictFirst: 'Select your district first to see the dealerships.',
+  noMatch: 'No dealership found. Tick the box below and type the name.', notInList: 'My dealership is not in this list',
+  typeDealer: 'Type your dealership name and town', selected: 'Selected:',
+  s1b: 'Who is answering?', s1bs: 'So we can contact you about your feedback if needed.',
+  rep: 'Your name', designation: 'Your position', choose: 'Select…',
+  desig: ['Owner / Partner', 'Manager', 'Sales staff', 'Accounts / Admin', 'Other'],
+  mobile: 'Mobile number', mobileHint: '10 digits, e.g. 0771234567', email: 'Email (optional)', reqNote: 'Required',
+  s2h: 'Why did you choose TVS Lanka (Pvt) Ltd as your dealership?', s2s: 'Tick all that apply.',
+  reasons: { prev: 'Your previous experience with us', expert: 'Our expertise in the two-wheeler sector', recom: 'Because we were recommended to you', rep: 'Our reputation', other: 'Any other reason' },
+  otherReason: 'Please tell us the other reason',
+  s3h: 'How satisfied are you?', s3s: 'Choose one answer for each of the 8 questions about the Horana assembly plant.',
+  answered: '{n} of 8 answered',
+  q: ['Timely delivery of vehicle stock by TVS Lanka (Pvt) Ltd.', 'Condition of the vehicles when you receive them.', 'TVS Lanka (Pvt) Ltd staff’s know-how / expertise.',
+      'Discipline / behaviour / co-operation of the delivery staff.', 'Communication with you (oral / written).', 'Level of quality of the assembled vehicles.',
+      'Response to corrections for reported issues.', 'Overall, has TVS Lanka (Pvt) Ltd given value for your business?'],
+  sc: { HS: 'Highly satisfied', S: 'Satisfied', U: 'Unsatisfied', HU: 'Highly unsatisfied', NA: 'Not applicable' },
+  s4h: 'Almost done', s4s: 'Add any suggestion, share your location, check your answers and submit.',
+  suggestion: 'Any suggestion? How can we serve you better?', suggestionPh: 'Optional – write in any language',
+  locTitle: 'Your location', locWhy: 'We record where this survey is filled in, to confirm it came from your dealership. Please tap “Allow” when your phone asks.',
+  locGetting: 'Finding your location…', locOk: 'Location recorded – accuracy about {m} m', locDenied: 'Location permission was refused.',
+  locFail: 'Could not get your location.', locShare: 'Share my location', locRetry: 'Try again', locUpdate: 'Update location', locSkip: 'Continue without location',
+  locSkipped: 'You chose to continue without location.', locUnsupported: 'This phone or browser cannot share location.',
+  review: 'Check your answers', change: 'Change', rDealer: 'Dealership', rRep: 'Name / position', rMobile: 'Mobile', rReasons: 'Why TVS', rLoc: 'Location',
+  confirm: 'I confirm that these are the honest answers of our dealership.',
+  thanksH: 'Thank you!', thanksB: 'Thank you very much for completing this questionnaire. We shall use the information that you have given to improve our performance and provide you with a better service in the future.',
+  refLabel: 'Your reference number', replaced: 'This replaces the answer your dealership sent earlier for this year.',
+  closed: 'This survey is now closed.', closedB: 'Thank you for your interest. Please contact TVS Lanka if you have any feedback.',
+  notyet: 'This survey is not open yet.', notyetB: 'It opens on {d}. Please come back then.',
+  loadErr: 'Could not connect. Please check your internet connection and try again.', retry: 'Try again',
+  sendErr: 'Could not send. Your answers are kept on this phone – please try again.', busy: 'Many people are sending right now. Please try again in a minute.',
+  draft: 'We kept the answers you started earlier.', startOver: 'Start over',
+  eRequired: 'Please fill this in.', ePickDealer: 'Please select your dealership, or tick “not in this list” and type the name.',
+  eMobile: 'Enter a valid mobile number (10 digits, starting with 07).', eEmail: 'This email address does not look right.',
+  eReasons: 'Please tick at least one reason (and write the other reason if you ticked it).', eAnswerAll: 'Please answer all 8 questions – {n} left.',
+  eLoc: 'Please share your location, or choose “Continue without location”.', eConfirm: 'Please tick the confirmation.',
+  eFix: 'Please complete the highlighted parts.', privacy: 'Your answers are used only by TVS Lanka (Pvt) Ltd to improve its service.', callUs: 'Questions? Call {p}'
+},
+si: {
+  plant: 'වාහන එකලස් කිරීමේ සංකීර්ණය – හොරණ', title: 'අලෙවි නියෝජිත තෘප්ති සමීක්ෂණය', survey: 'සමීක්ෂණය',
+  dear: 'හිතවත් අලෙවි නියෝජිතතුමනි,',
+  letter: 'TVS ලංකා (පුද්ගලික) සමාගමේ කළමනාකාර හවුල්කරු ලෙස, ඔබට සේවය කිරීමට අපට අවස්ථාව ලබා දීම පිළිබඳව මම ඔබට ස්තූතිවන්ත වෙමි. කරුණාකර අපගේ සේවාව පිළිබඳ ඔබේ අදහස් ලබා දීමට මිනිත්තු කිහිපයක් වෙන් කරන්න. ඔබ ලබා දෙන තොරතුරු අපගේ සේවාව තවදුරටත් වැඩිදියුණු කළ හැකි ආකාරය තේරුම් ගැනීමට අපට උපකාරී වේ. ඔබේ ව්‍යාපාරය අපි අගය කරන අතර ඔබේ අපේක්ෂාවන් ඉටු කිරීමට අපි කැපවී සිටිමු.',
+  sincerely: 'මෙයට විශ්වාසී,', mp: 'කළමනාකාර හවුල්කරු – TVS ලංකා (පුද්ගලික) සමාගම',
+  chipTime: 'මිනිත්තු 3ක් පමණ', chipQ: 'කෙටි ප්‍රශ්න 8ක්', chipTeam: 'සෘජුවම අපගේ තත්ත්ව කණ්ඩායමට',
+  chooseLang: 'ඔබේ භාෂාව තෝරන්න', openUntil: 'මෙම සමීක්ෂණය {d} දක්වා විවෘතයි.',
+  start: 'සමීක්ෂණය අරඹන්න', next: 'ඊළඟ', back: 'ආපසු', submit: 'සමීක්ෂණය යොමු කරන්න', sending: 'යවමින්…',
+  stepNames: ['ආරම්භය', 'ආයතනය', 'ඇයි TVS', 'ඇගයීම', 'අවසන්'],
+  s1h: 'ඔබේ අලෙවි ආයතනය', s1s: 'ඔබේ දිස්ත්‍රික්කය තෝරා, ලැයිස්තුවෙන් ඔබේ ආයතනය සොයන්න.',
+  district: 'දිස්ත්‍රික්කය', chooseDistrict: 'ඔබේ දිස්ත්‍රික්කය තෝරන්න', dealer: 'අලෙවි ආයතනයේ නම',
+  searchDealer: 'ඔබේ ආයතනය සොයන්න…', pickDistrictFirst: 'ආයතන බැලීමට පළමුව ඔබේ දිස්ත්‍රික්කය තෝරන්න.',
+  noMatch: 'ආයතනයක් හමු නොවීය. පහත කොටුව සලකුණු කර නම ලියන්න.', notInList: 'මගේ ආයතනය මෙම ලැයිස්තුවේ නැත',
+  typeDealer: 'ඔබේ ආයතනයේ නම සහ නගරය ලියන්න', selected: 'තෝරා ඇත:',
+  s1b: 'පිළිතුරු දෙන්නේ කවුද?', s1bs: 'අවශ්‍ය නම් ඔබේ අදහස් ගැන ඔබව සම්බන්ධ කර ගැනීමට.',
+  rep: 'ඔබේ නම', designation: 'ඔබේ තනතුර', choose: 'තෝරන්න…',
+  desig: ['හිමිකරු / හවුල්කරු', 'කළමනාකරු', 'විකුණුම් කාර්ය මණ්ඩලය', 'ගිණුම් / පරිපාලන', 'වෙනත්'],
+  mobile: 'ජංගම දුරකථන අංකය', mobileHint: 'ඉලක්කම් 10, උදා. 0771234567', email: 'ඊමේල් (අනිවාර්ය නොවේ)', reqNote: 'අනිවාර්යයි',
+  s2h: 'TVS ලංකා (පුද්ගලික) සමාගමේ අලෙවි නියෝජිතයෙකු වීමට ඔබ තීරණය කළේ ඇයි?', s2s: 'අදාළ සියල්ල සලකුණු කරන්න.',
+  reasons: { prev: 'අප සමඟ ඔබට තිබූ පෙර අත්දැකීම', expert: 'ද්වි-රෝද වාහන ක්ෂේත්‍රයේ අපගේ ප්‍රවීණතාව', recom: 'වෙනත් අයෙකු අපව නිර්දේශ කළ නිසා', rep: 'අපගේ කීර්තිය', other: 'වෙනත් හේතුවක්' },
+  otherReason: 'කරුණාකර වෙනත් හේතුව සඳහන් කරන්න',
+  s3h: 'ඔබ කොතරම් සෑහීමකට පත් වන්නේද?', s3s: 'හොරණ එකලස් කිරීමේ කර්මාන්තශාලාව පිළිබඳ ප්‍රශ්න 8න් එක් එක් ප්‍රශ්නයට එක් පිළිතුරක් තෝරන්න.',
+  answered: '8න් {n}කට පිළිතුරු දී ඇත',
+  q: ['TVS ලංකා (පුද්) සමාගම විසින් වාහන තොග නියමිත වේලාවට ලබා දීම.', 'ඔබට වාහන ලැබෙන විට ඒවායේ තත්ත්වය.', 'TVS ලංකා (පුද්) සමාගමේ කාර්ය මණ්ඩලයේ දැනුම / ප්‍රවීණතාව.',
+      'බෙදාහැරීමේ කාර්ය මණ්ඩලයේ විනය / හැසිරීම / සහයෝගය.', 'ඔබ සමඟ සන්නිවේදනය (වාචික / ලිඛිත).', 'එකලස් කළ වාහනවල ගුණාත්මක මට්ටම.',
+      'වාර්තා කළ ගැටලු නිවැරදි කිරීමට දක්වන ප්‍රතිචාරය.', 'සමස්තයක් ලෙස, TVS ලංකා (පුද්) සමාගම ඔබේ ව්‍යාපාරයට වටිනාකමක් ලබා දී තිබේද?'],
+  sc: { HS: 'ඉතා සෑහීමකට පත් වෙමි', S: 'සෑහීමකට පත් වෙමි', U: 'සෑහීමකට පත් නොවෙමි', HU: 'කිසිසේත් සෑහීමකට පත් නොවෙමි', NA: 'අදාළ නොවේ' },
+  s4h: 'අවසන් කිරීමට ආසන්නයි', s4s: 'යෝජනා එක් කර, ඔබේ ස්ථානය බෙදාගෙන, පිළිතුරු පරීක්ෂා කර යොමු කරන්න.',
+  suggestion: 'යෝජනා තිබේද? අපට ඔබට වඩා හොඳින් සේවය කළ හැක්කේ කෙසේද?', suggestionPh: 'අනිවාර්ය නොවේ – ඕනෑම භාෂාවකින් ලියන්න',
+  locTitle: 'ඔබේ ස්ථානය', locWhy: 'මෙම සමීක්ෂණය ඔබේ ආයතනයෙන්ම පුරවා ඇති බව තහවුරු කිරීමට, එය පුරවන ස්ථානය අපි සටහන් කරමු. ඔබේ දුරකථනය විමසූ විට “Allow” ඔබන්න.',
+  locGetting: 'ඔබේ ස්ථානය සොයමින්…', locOk: 'ස්ථානය සටහන් විය – නිරවද්‍යතාව මීටර් {m} පමණ', locDenied: 'ස්ථාන අවසරය ප්‍රතික්ෂේප විය.',
+  locFail: 'ඔබේ ස්ථානය ලබා ගත නොහැකි විය.', locShare: 'මගේ ස්ථානය බෙදාගන්න', locRetry: 'නැවත උත්සාහ කරන්න', locUpdate: 'ස්ථානය යාවත්කාලීන කරන්න', locSkip: 'ස්ථානය නොමැතිව ඉදිරියට යන්න',
+  locSkipped: 'ඔබ ස්ථානය නොමැතිව ඉදිරියට යාමට තෝරා ගත්තා.', locUnsupported: 'මෙම දුරකථනයට හෝ බ්‍රවුසරයට ස්ථානය බෙදාගත නොහැක.',
+  review: 'ඔබේ පිළිතුරු පරීක්ෂා කරන්න', change: 'වෙනස් කරන්න', rDealer: 'ආයතනය', rRep: 'නම / තනතුර', rMobile: 'ජංගම අංකය', rReasons: 'ඇයි TVS', rLoc: 'ස්ථානය',
+  confirm: 'මේවා අපගේ ආයතනයේ අවංක පිළිතුරු බව මම තහවුරු කරමි.',
+  thanksH: 'ස්තූතියි!', thanksB: 'මෙම ප්‍රශ්නාවලිය සම්පූර්ණ කිරීම ගැන ඔබට බොහෝම ස්තූතියි. ඔබ ලබා දුන් තොරතුරු අපගේ කාර්ය සාධනය වැඩිදියුණු කිරීමට සහ අනාගතයේදී ඔබට වඩා හොඳ සේවාවක් ලබා දීමට අපි භාවිත කරන්නෙමු.',
+  refLabel: 'ඔබේ යොමු අංකය', replaced: 'මෙම වසර සඳහා ඔබේ ආයතනය කලින් එවූ පිළිතුර වෙනුවට මෙය ගැනේ.',
+  closed: 'මෙම සමීක්ෂණය දැන් අවසන් කර ඇත.', closedB: 'ඔබේ උනන්දුවට ස්තූතියි. අදහස් ඇත්නම් කරුණාකර TVS ලංකා අමතන්න.',
+  notyet: 'මෙම සමීක්ෂණය තවම විවෘත කර නැත.', notyetB: 'එය {d} දින විවෘත වේ. කරුණාකර එදිනට නැවත පැමිණෙන්න.',
+  loadErr: 'සම්බන්ධ විය නොහැක. ඔබේ අන්තර්ජාල සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.', retry: 'නැවත උත්සාහ කරන්න',
+  sendErr: 'යැවිය නොහැකි විය. ඔබේ පිළිතුරු මෙම දුරකථනයේ සුරැකී ඇත – කරුණාකර නැවත උත්සාහ කරන්න.', busy: 'මේ මොහොතේ බොහෝ දෙනෙක් යවමින් සිටිති. මිනිත්තුවකින් නැවත උත්සාහ කරන්න.',
+  draft: 'ඔබ කලින් ආරම්භ කළ පිළිතුරු අපි සුරැකුවා.', startOver: 'මුල සිට අරඹන්න',
+  eRequired: 'කරුණාකර මෙය පුරවන්න.', ePickDealer: 'කරුණාකර ඔබේ ආයතනය තෝරන්න, නැතහොත් “ලැයිස්තුවේ නැත” සලකුණු කර නම ලියන්න.',
+  eMobile: 'වලංගු ජංගම අංකයක් ඇතුළත් කරන්න (07 න් ආරම්භ වන ඉලක්කම් 10).', eEmail: 'මෙම ඊමේල් ලිපිනය නිවැරදි නොවන බව පෙනේ.',
+  eReasons: 'කරුණාකර අවම වශයෙන් එක් හේතුවක් සලකුණු කරන්න (වෙනත් හේතුව සලකුණු කළේ නම් එය ලියන්න).', eAnswerAll: 'කරුණාකර ප්‍රශ්න 8ටම පිළිතුරු දෙන්න – තව {n}ක් ඉතිරියි.',
+  eLoc: 'කරුණාකර ඔබේ ස්ථානය බෙදාගන්න, නැතහොත් “ස්ථානය නොමැතිව ඉදිරියට යන්න” තෝරන්න.', eConfirm: 'කරුණාකර තහවුරු කිරීම සලකුණු කරන්න.',
+  eFix: 'කරුණාකර උද්දීපනය කළ කොටස් සම්පූර්ණ කරන්න.', privacy: 'ඔබේ පිළිතුරු TVS ලංකා (පුද්ගලික) සමාගම විසින් සිය සේවාව වැඩිදියුණු කිරීමට පමණක් භාවිත කෙරේ.', callUs: 'ප්‍රශ්න තිබේද? අමතන්න {p}'
+},
+ta: {
+  plant: 'வாகன ஒருங்கிணைப்பு வளாகம் – ஹொரண', title: 'முகவர் திருப்தி ஆய்வு', survey: 'ஆய்வு',
+  dear: 'மதிப்பிற்குரிய முகவர் அவர்களே,',
+  letter: 'TVS லங்கா (பிரைவேட்) லிமிடெட்டின் நிர்வாகப் பங்காளர் என்ற வகையில், உங்களுக்குச் சேவை செய்ய எமக்கு வாய்ப்பளித்தமைக்கு நன்றி தெரிவிக்கின்றேன். எமது சேவை குறித்த உங்கள் கருத்துகளை வழங்க சில நிமிடங்களை ஒதுக்குங்கள். நீங்கள் வழங்கும் தகவல்கள் எமது சேவையை மேலும் எவ்வாறு மேம்படுத்தலாம் என்பதைப் புரிந்துகொள்ள எமக்கு உதவும். உங்கள் வணிகத்தை நாம் மதிக்கிறோம்; உங்கள் எதிர்பார்ப்புகளை நிறைவேற்ற விரும்புகிறோம்.',
+  sincerely: 'இப்படிக்கு,', mp: 'நிர்வாகப் பங்காளர் – TVS லங்கா (பிரைவேட்) லிமிடெட்',
+  chipTime: 'சுமார் 3 நிமிடங்கள்', chipQ: '8 சிறிய கேள்விகள்', chipTeam: 'நேரடியாக எமது தரக் குழுவிற்கு',
+  chooseLang: 'உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்', openUntil: 'இந்த ஆய்வு {d} வரை திறந்திருக்கும்.',
+  start: 'ஆய்வைத் தொடங்குக', next: 'அடுத்து', back: 'பின்செல்', submit: 'ஆய்வைச் சமர்ப்பிக்கவும்', sending: 'அனுப்புகிறது…',
+  stepNames: ['தொடக்கம்', 'நிறுவனம்', 'ஏன் TVS', 'மதிப்பீடு', 'நிறைவு'],
+  s1h: 'உங்கள் முகவர் நிறுவனம்', s1s: 'உங்கள் மாவட்டத்தைத் தேர்ந்தெடுத்து, பட்டியலில் உங்கள் நிறுவனத்தைக் கண்டறியவும்.',
+  district: 'மாவட்டம்', chooseDistrict: 'உங்கள் மாவட்டத்தைத் தேர்ந்தெடுக்கவும்', dealer: 'முகவர் நிறுவனத்தின் பெயர்',
+  searchDealer: 'உங்கள் நிறுவனத்தைத் தேடுக…', pickDistrictFirst: 'நிறுவனங்களைப் பார்க்க முதலில் உங்கள் மாவட்டத்தைத் தேர்ந்தெடுக்கவும்.',
+  noMatch: 'நிறுவனம் எதுவும் இல்லை. கீழே உள்ள பெட்டியைத் தேர்வு செய்து பெயரை எழுதவும்.', notInList: 'எனது நிறுவனம் இந்தப் பட்டியலில் இல்லை',
+  typeDealer: 'உங்கள் நிறுவனத்தின் பெயரையும் நகரத்தையும் எழுதவும்', selected: 'தேர்ந்தெடுக்கப்பட்டது:',
+  s1b: 'யார் பதிலளிக்கிறார்?', s1bs: 'தேவைப்பட்டால் உங்கள் கருத்துகள் குறித்து உங்களைத் தொடர்புகொள்ள.',
+  rep: 'உங்கள் பெயர்', designation: 'உங்கள் பதவி', choose: 'தேர்ந்தெடுக்கவும்…',
+  desig: ['உரிமையாளர் / பங்காளர்', 'முகாமையாளர்', 'விற்பனை ஊழியர்', 'கணக்கு / நிர்வாகம்', 'வேறு'],
+  mobile: 'கைபேசி இலக்கம்', mobileHint: '10 இலக்கங்கள், எ.கா. 0771234567', email: 'மின்னஞ்சல் (விருப்பத்தேர்வு)', reqNote: 'கட்டாயம்',
+  s2h: 'TVS லங்கா (பிரைவேட்) லிமிடெட்டின் முகவராக இருக்க நீங்கள் ஏன் தேர்ந்தெடுத்தீர்கள்?', s2s: 'பொருந்தும் அனைத்தையும் தேர்வு செய்யவும்.',
+  reasons: { prev: 'எங்களுடனான உங்கள் முந்தைய அனுபவம்', expert: 'இரு சக்கர வாகனத் துறையில் எங்கள் நிபுணத்துவம்', recom: 'பிறர் எங்களைப் பரிந்துரைத்ததால்', rep: 'எங்கள் நற்பெயர்', other: 'வேறு ஏதேனும் காரணம்' },
+  otherReason: 'வேறு காரணத்தைக் குறிப்பிடவும்',
+  s3h: 'நீங்கள் எவ்வளவு திருப்தியடைகிறீர்கள்?', s3s: 'ஹொரண ஒருங்கிணைப்பு ஆலை தொடர்பான 8 கேள்விகள் ஒவ்வொன்றுக்கும் ஒரு பதிலைத் தேர்ந்தெடுக்கவும்.',
+  answered: '8 இல் {n} பதிலளிக்கப்பட்டது',
+  q: ['TVS லங்கா (பிரைவேட்) லிமிடெட் வாகனங்களை உரிய நேரத்தில் வழங்குதல்.', 'வாகனங்களைப் பெறும்போது அவற்றின் நிலை.', 'TVS லங்கா (பிரைவேட்) லிமிடெட் ஊழியர்களின் அறிவு / நிபுணத்துவம்.',
+      'விநியோக ஊழியர்களின் ஒழுக்கம் / நடத்தை / ஒத்துழைப்பு.', 'உங்களுடனான தொடர்பாடல் (வாய்மொழி / எழுத்து).', 'பொருத்தப்பட்ட வாகனங்களின் தர நிலை.',
+      'தெரிவிக்கப்பட்ட பிரச்சினைகளைச் சரிசெய்வதற்கான பதில் நடவடிக்கை.', 'ஒட்டுமொத்தமாக, TVS லங்கா (பிரைவேட்) லிமிடெட் உங்கள் வணிகத்திற்கு மதிப்பை வழங்கியுள்ளதா?'],
+  sc: { HS: 'மிகவும் திருப்தி', S: 'திருப்தி', U: 'திருப்தியில்லை', HU: 'முற்றிலும் திருப்தியில்லை', NA: 'பொருந்தாது' },
+  s4h: 'கிட்டத்தட்ட முடிந்தது', s4s: 'பரிந்துரைகளைச் சேர்த்து, உங்கள் இருப்பிடத்தைப் பகிர்ந்து, பதில்களைச் சரிபார்த்துச் சமர்ப்பிக்கவும்.',
+  suggestion: 'ஏதேனும் பரிந்துரைகள் உள்ளதா? உங்களுக்கு நாங்கள் எவ்வாறு சிறப்பாகச் சேவை செய்யலாம்?', suggestionPh: 'விருப்பத்தேர்வு – எந்த மொழியிலும் எழுதலாம்',
+  locTitle: 'உங்கள் இருப்பிடம்', locWhy: 'இந்த ஆய்வு உங்கள் நிறுவனத்திலிருந்தே நிரப்பப்பட்டது என்பதை உறுதிப்படுத்த, அது நிரப்பப்படும் இடத்தைப் பதிவு செய்கிறோம். உங்கள் தொலைபேசி கேட்கும்போது “Allow” என்பதை அழுத்தவும்.',
+  locGetting: 'உங்கள் இருப்பிடத்தைக் கண்டறிகிறது…', locOk: 'இருப்பிடம் பதிவு செய்யப்பட்டது – துல்லியம் சுமார் {m} மீ', locDenied: 'இருப்பிட அனுமதி மறுக்கப்பட்டது.',
+  locFail: 'உங்கள் இருப்பிடத்தைப் பெற முடியவில்லை.', locShare: 'எனது இருப்பிடத்தைப் பகிர்க', locRetry: 'மீண்டும் முயற்சிக்கவும்', locUpdate: 'இருப்பிடத்தைப் புதுப்பிக்கவும்', locSkip: 'இருப்பிடம் இல்லாமல் தொடரவும்',
+  locSkipped: 'இருப்பிடம் இல்லாமல் தொடரத் தேர்ந்தெடுத்தீர்கள்.', locUnsupported: 'இந்தத் தொலைபேசி அல்லது உலாவியால் இருப்பிடத்தைப் பகிர முடியாது.',
+  review: 'உங்கள் பதில்களைச் சரிபார்க்கவும்', change: 'மாற்றுக', rDealer: 'நிறுவனம்', rRep: 'பெயர் / பதவி', rMobile: 'கைபேசி', rReasons: 'ஏன் TVS', rLoc: 'இருப்பிடம்',
+  confirm: 'இவை எங்கள் நிறுவனத்தின் நேர்மையான பதில்கள் என்பதை உறுதிப்படுத்துகிறேன்.',
+  thanksH: 'நன்றி!', thanksB: 'இந்த வினாக்கொத்தைப் பூர்த்தி செய்தமைக்கு மிக்க நன்றி. நீங்கள் வழங்கிய தகவல்களைக் கொண்டு எமது செயற்பாட்டை மேம்படுத்தி, எதிர்காலத்தில் உங்களுக்குச் சிறந்த சேவையை வழங்குவோம்.',
+  refLabel: 'உங்கள் குறிப்பு இலக்கம்', replaced: 'இந்த ஆண்டுக்காக உங்கள் நிறுவனம் முன்பு அனுப்பிய பதிலுக்குப் பதிலாக இது கொள்ளப்படும்.',
+  closed: 'இந்த ஆய்வு தற்போது முடிவடைந்துவிட்டது.', closedB: 'உங்கள் ஆர்வத்திற்கு நன்றி. கருத்துகள் இருப்பின் TVS லங்காவைத் தொடர்புகொள்ளவும்.',
+  notyet: 'இந்த ஆய்வு இன்னும் திறக்கப்படவில்லை.', notyetB: 'இது {d} அன்று திறக்கும். அப்போது மீண்டும் வாருங்கள்.',
+  loadErr: 'இணைக்க முடியவில்லை. உங்கள் இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.', retry: 'மீண்டும் முயற்சிக்கவும்',
+  sendErr: 'அனுப்ப முடியவில்லை. உங்கள் பதில்கள் இந்தத் தொலைபேசியில் வைக்கப்பட்டுள்ளன – மீண்டும் முயற்சிக்கவும்.', busy: 'தற்போது பலர் அனுப்புகின்றனர். ஒரு நிமிடத்தில் மீண்டும் முயற்சிக்கவும்.',
+  draft: 'நீங்கள் முன்பு தொடங்கிய பதில்களை வைத்திருக்கிறோம்.', startOver: 'மீண்டும் தொடங்குக',
+  eRequired: 'தயவுசெய்து இதை நிரப்பவும்.', ePickDealer: 'உங்கள் நிறுவனத்தைத் தேர்ந்தெடுக்கவும், அல்லது “பட்டியலில் இல்லை” என்பதைத் தேர்வு செய்து பெயரை எழுதவும்.',
+  eMobile: 'சரியான கைபேசி இலக்கத்தை உள்ளிடவும் (07 இல் தொடங்கும் 10 இலக்கங்கள்).', eEmail: 'இந்த மின்னஞ்சல் முகவரி சரியாகத் தெரியவில்லை.',
+  eReasons: 'குறைந்தது ஒரு காரணத்தைத் தேர்வு செய்யவும் (வேறு காரணத்தைத் தேர்வு செய்திருந்தால் அதை எழுதவும்).', eAnswerAll: '8 கேள்விகளுக்கும் பதிலளிக்கவும் – இன்னும் {n} உள்ளன.',
+  eLoc: 'உங்கள் இருப்பிடத்தைப் பகிரவும், அல்லது “இருப்பிடம் இல்லாமல் தொடரவும்” என்பதைத் தேர்ந்தெடுக்கவும்.', eConfirm: 'உறுதிப்படுத்தலைத் தேர்வு செய்யவும்.',
+  eFix: 'முன்னிலைப்படுத்தப்பட்ட பகுதிகளை நிறைவு செய்யவும்.', privacy: 'உங்கள் பதில்கள் TVS லங்கா (பிரைவேட்) லிமிடெட் தனது சேவையை மேம்படுத்த மட்டுமே பயன்படுத்தப்படும்.', callUs: 'கேள்விகள் உள்ளதா? அழைக்கவும் {p}'
+}};
+
+var REASON_KEYS = ['prev', 'expert', 'recom', 'rep', 'other'];
+var REASON_IC = {
+  prev: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',
+  expert: '<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-7h5l3 7M10 10l-1-3H7"/>',
+  recom: '<path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2.3l-1.3 6A2 2 0 0 1 17.7 20H7"/>',
+  rep: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  other: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'
+};
+var FACES = {
+  HS: '<circle cx="12" cy="12" r="10" fill="currentColor" opacity=".14"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="10" r="1.2" fill="currentColor"/><circle cx="15.5" cy="10" r="1.2" fill="currentColor"/><path d="M7 13.5c1.2 2.6 3 3.8 5 3.8s3.8-1.2 5-3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  S: '<circle cx="12" cy="12" r="10" fill="currentColor" opacity=".14"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="10" r="1.2" fill="currentColor"/><circle cx="15.5" cy="10" r="1.2" fill="currentColor"/><path d="M8.5 14.5c1 1.2 2.2 1.7 3.5 1.7s2.5-.5 3.5-1.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  U: '<circle cx="12" cy="12" r="10" fill="currentColor" opacity=".14"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="10" r="1.2" fill="currentColor"/><circle cx="15.5" cy="10" r="1.2" fill="currentColor"/><path d="M8.5 16.2c1-1.1 2.2-1.6 3.5-1.6s2.5.5 3.5 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  HU: '<circle cx="12" cy="12" r="10" fill="currentColor" opacity=".14"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.3 8.6l2.4 1.2M16.7 8.6l-2.4 1.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M7.5 17.2c1.2-2 2.8-3 4.5-3s3.3 1 4.5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+};
+var SCALE = ['HS', 'S', 'U', 'HU'];
+
+var $ = function (id) { return document.getElementById(id); };
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+
+var info = null, step = 0, sending = false;
+var lang = localStorage.getItem(LANGKEY) || 'en';
+var st = blank();
+function blank() {
+  return { district: '', dealerNo: '', notInList: false, dealerTyped: '', rep: '', designation: '', mobile: '', email: '', reasons: [], otherReason: '',
+    answers: [null, null, null, null, null, null, null, null], suggestion: '', loc: null, locState: '', locSkipped: false, confirm: false, started: Date.now() };
+}
+function L() { return T[lang]; }
+function fmt(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? o[k] : m; }); }
+function niceDate(iso) {
+  if (!iso) return '';
+  var p = iso.split('-'), m = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return Number(p[2]) + ' ' + m[Number(p[1]) - 1] + ' ' + p[0];
+}
+
+/* ---------- language ---------- */
+function setLang(l) {
+  lang = T[l] ? l : 'en';
+  localStorage.setItem(LANGKEY, lang);
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-lang]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lang') === lang); });
+  document.querySelectorAll('[data-t]').forEach(function (el) { var v = L()[el.getAttribute('data-t')]; if (typeof v === 'string') el.textContent = v; });
+  document.querySelectorAll('[data-tp]').forEach(function (el) { el.placeholder = L()[el.getAttribute('data-tp')] || ''; });
+  document.title = L().title + ' — TVS Lanka (Pvt) Ltd';
+  buildDesig(); buildReasons(); buildQuestions(); renderSteps(); renderDealers(); renderLoc(); updateCount();
+  if (info) { $('yrTag').textContent = L().survey + ' ' + info.year; $('openUntil').textContent = info.until ? fmt(L().openUntil, { d: niceDate(info.until) }) + (info.phone ? ' ' + fmt(L().callUs, { p: info.phone }) : '') : ''; }
+  if (step === 4) renderReview();
+  if ($('p-state').classList.contains('on') && curState) showState(curState);
+  navText();
+}
+document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); save(); }); });
+
+/* ---------- builders ---------- */
+function buildDesig() {
+  var sel = $('designation'), v = st.designation;
+  sel.innerHTML = '<option value="">' + esc(L().choose) + '</option>' + T.en.desig.map(function (en, i) {
+    return '<option value="' + esc(en) + '">' + esc(L().desig[i]) + '</option>'; }).join('');
+  sel.value = v;
+}
+function buildReasons() {
+  $('reasons').innerHTML = REASON_KEYS.map(function (k) {
+    return '<label class="opt"><input type="checkbox" value="' + k + '"' + (st.reasons.indexOf(k) >= 0 ? ' checked' : '') + '>' +
+      '<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + REASON_IC[k] + '</svg></span>' +
+      '<span>' + esc(L().reasons[k]) + '</span></label>';
+  }).join('');
+  $('otherReason').style.display = st.reasons.indexOf('other') >= 0 ? 'block' : 'none';
+}
+function buildQuestions() {
+  $('questions').innerHTML = L().q.map(function (q, i) {
+    var a = st.answers[i];
+    return '<div class="qcard' + (a ? ' done' : '') + '" id="q' + i + '"><div class="qhead"><span class="qno">' + (i + 1) + '</span><div class="qtext">' + esc(q) + '</div></div>' +
+      '<div class="scale" role="radiogroup">' + SCALE.map(function (k) {
+        return '<label class="' + k.toLowerCase() + '"><input type="radio" name="q' + i + '" value="' + k + '"' + (a === k ? ' checked' : '') + '><span><svg viewBox="0 0 24 24">' + FACES[k] + '</svg>' + esc(L().sc[k]) + '</span></label>';
+      }).join('') + '</div><div class="na"><label><input type="radio" name="q' + i + '" value="NA"' + (a === 'NA' ? ' checked' : '') + '>' + esc(L().sc.NA) + '</label></div>' +
+      '<div class="err-msg">' + esc(L().eRequired) + '</div></div>';
+  }).join('');
+}
+function renderSteps() {
+  if (step > 4) { $('steps').style.display = 'none'; return; }
+  $('steps').style.display = '';
+  $('steps').innerHTML = L().stepNames.map(function (n, i) {
+    return '<li class="' + (i < step ? 'done' : i === step ? 'on' : '') + '"><i>' + (i < step ? '✓' : i + 1) + '</i>' + esc(n) + '</li>';
+  }).join('');
+  $('bar').style.width = (step >= 5 ? 100 : step * 22) + '%';
+}
+
+/* ---------- dealers ---------- */
+function districts() {
+  var seen = {}, out = [];
+  (info ? info.dealers : []).forEach(function (d) { if (!seen[d.district]) { seen[d.district] = 1; out.push(d.district); } });
+  return out.sort();
+}
+function buildDistricts() {
+  var sel = $('district');
+  sel.innerHTML = '<option value="">' + esc(L().chooseDistrict) + '</option>' + districts().map(function (d) { return '<option>' + esc(d) + '</option>'; }).join('');
+  sel.value = st.district;
+}
+function dealerByNo(no) { var f = null; (info ? info.dealers : []).forEach(function (d) { if (d.no === no) f = d; }); return f; }
+function renderDealers() {
+  if (!info) return;
+  var box = $('dlist'), q = $('dsearch').value.trim().toLowerCase();
+  if (!st.district) { box.innerHTML = '<div class="empty">' + esc(L().pickDistrictFirst) + '</div>'; }
+  else {
+    var list = info.dealers.filter(function (d) { return d.district === st.district && (!q || d.name.toLowerCase().indexOf(q) >= 0); });
+    box.innerHTML = list.length ? list.map(function (d) {
+      return '<label><input type="radio" name="dealer" value="' + esc(d.no) + '"' + (st.dealerNo === d.no ? ' checked' : '') + '><span class="dot"></span><span>' + esc(d.name) + '</span></label>';
+    }).join('') : '<div class="empty">' + esc(L().noMatch) + '</div>';
+  }
+  var d = dealerByNo(st.dealerNo);
+  $('chosen').style.display = d && !st.notInList ? 'block' : 'none';
+  if (d) $('chosen').textContent = L().selected + ' ' + d.name;
+  box.style.opacity = st.notInList ? '.45' : '1';
+}
+
+/* ---------- state + draft ---------- */
+function save() { try { localStorage.setItem(DRAFT, JSON.stringify({ st: st, step: step, year: info && info.year })); } catch (e) {} }
+function restore() {
+  try {
+    var d = JSON.parse(localStorage.getItem(DRAFT) || 'null');
+    if (d && d.st && d.year === info.year) { st = Object.assign(blank(), d.st); st.loc = null; st.locState = ''; st.locSkipped = false; st.confirm = false; return d.step || 0; }
+  } catch (e) {}
+  return -1;
+}
+function fillInputs() {
+  $('district').value = st.district; $('notInList').checked = st.notInList; $('dealerTyped').value = st.dealerTyped;
+  $('dealerTyped').style.display = st.notInList ? 'block' : 'none';
+  $('rep').value = st.rep; $('designation').value = st.designation; $('mobile').value = st.mobile; $('email').value = st.email;
+  $('otherReason').value = st.otherReason; $('suggestion').value = st.suggestion; $('confirm').checked = st.confirm;
+}
+
+/* ---------- events ---------- */
+$('district').addEventListener('change', function () { st.district = this.value; if (dealerByNo(st.dealerNo) && dealerByNo(st.dealerNo).district !== st.district) st.dealerNo = ''; $('dsearch').value = ''; renderDealers(); ok('f-district'); save(); });
+$('dsearch').addEventListener('input', renderDealers);
+$('dlist').addEventListener('change', function (e) { if (e.target.name === 'dealer') { st.dealerNo = e.target.value; st.notInList = false; $('notInList').checked = false; $('dealerTyped').style.display = 'none'; renderDealers(); ok('f-dealer'); save(); } });
+$('notInList').addEventListener('change', function () { st.notInList = this.checked; $('dealerTyped').style.display = this.checked ? 'block' : 'none'; if (this.checked) { st.dealerNo = ''; $('dealerTyped').focus(); } renderDealers(); save(); });
+[['dealerTyped', 'dealerTyped'], ['rep', 'rep'], ['mobile', 'mobile'], ['email', 'email'], ['otherReason', 'otherReason'], ['suggestion', 'suggestion']].forEach(function (p) {
+  $(p[0]).addEventListener('input', function () { st[p[1]] = this.value; var f = this.closest('.field'); if (f) f.classList.remove('bad'); save(); });
+});
+$('designation').addEventListener('change', function () { st.designation = this.value; ok('f-designation'); save(); });
+$('reasons').addEventListener('change', function () {
+  st.reasons = Array.prototype.map.call($('reasons').querySelectorAll('input:checked'), function (i) { return i.value; });
+  $('otherReason').style.display = st.reasons.indexOf('other') >= 0 ? 'block' : 'none';
+  if (st.reasons.indexOf('other') >= 0 && !st.otherReason) $('otherReason').focus();
+  ok('f-reasons'); save();
+});
+$('questions').addEventListener('change', function (e) {
+  var m = /^q(\d)$/.exec(e.target.name); if (!m) return;
+  var i = Number(m[1]); st.answers[i] = e.target.value;
+  var card = $('q' + i); card.classList.add('done'); card.classList.remove('bad');
+  updateCount(); save();
+  if (e.target.value !== 'NA') setTimeout(function () { var nx = st.answers.indexOf(null); if (nx > i) scrollTo2($('q' + nx), true); }, 220);
+});
+$('confirm').addEventListener('change', function () { st.confirm = this.checked; ok('f-confirm'); });
+function ok(id) { $(id).classList.remove('bad'); }
+function updateCount() {
+  var n = st.answers.filter(Boolean).length;
+  $('qcountTxt').textContent = fmt(L().answered, { n: n });
+  $('qmini').style.width = (n / 8 * 100) + '%';
+}
+
+/* ---------- validation ---------- */
+function bad(id) { $(id).classList.add('bad'); return id; }
+function validate(s) {
+  var errs = [];
+  if (s === 1) {
+    if (!st.district) errs.push(bad('f-district'));
+    if (st.notInList ? st.dealerTyped.trim().length < 3 : !dealerByNo(st.dealerNo)) errs.push(bad('f-dealer'));
+    if (st.rep.trim().length < 2) errs.push(bad('f-rep'));
+    if (!st.designation) errs.push(bad('f-designation'));
+    if (!/^(\+?94|0)?7\d{8}$/.test(st.mobile.replace(/[\s-]/g, ''))) errs.push(bad('f-mobile'));
+    if (st.email.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st.email.trim())) errs.push(bad('f-email'));
+  }
+  if (s === 2) {
+    if (!st.reasons.length || (st.reasons.indexOf('other') >= 0 && st.otherReason.trim().length < 2)) errs.push(bad('f-reasons'));
+  }
+  if (s === 3) {
+    st.answers.forEach(function (a, i) { if (!a) errs.push(bad('q' + i)); });
+    if (errs.length) { toast(fmt(L().eAnswerAll, { n: errs.length })); scrollTo2($(errs[0])); return false; }
+  }
+  if (s === 4) {
+    if (!st.loc && !st.locSkipped) errs.push(bad('f-loc'));
+    if (!st.confirm) errs.push(bad('f-confirm'));
+  }
+  if (errs.length) { toast(L().eFix); scrollTo2($(errs[0])); return false; }
+  return true;
+}
+function scrollTo2(el, soft) {
+  if (!el) return;
+  var y = el.getBoundingClientRect().top + window.pageYOffset - (soft ? 140 : 120);
+  window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+}
+var tt;
+function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('on'); }, 3200); }
+
+/* ---------- location ---------- */
+var locBusy = false;
+function getLoc() {
+  if (!navigator.geolocation) { st.locState = 'unsupported'; renderLoc(); return; }
+  locBusy = true; st.locState = 'getting'; renderLoc();
+  navigator.geolocation.getCurrentPosition(function (p) {
+    locBusy = false;
+    st.loc = { lat: Math.round(p.coords.latitude * 1e6) / 1e6, lng: Math.round(p.coords.longitude * 1e6) / 1e6, acc: Math.round(p.coords.accuracy || 0) };
+    st.locState = 'ok'; st.locSkipped = false; renderLoc(); ok('f-loc'); if (step === 4) renderReview();
+  }, function (e) {
+    locBusy = false; st.loc = null;
+    st.locState = e.code === 1 ? 'denied' : e.code === 3 ? 'timeout' : 'unavailable'; renderLoc();
+  }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
+}
+function renderLoc() {
+  var box = $('loc'), sTxt = '', acts = '', l = L();
+  box.classList.remove('ok', 'no');
+  if (st.locState === 'getting') sTxt = '<span class="spin"></span>' + esc(l.locGetting);
+  else if (st.loc) { box.classList.add('ok'); sTxt = '✓ ' + esc(fmt(l.locOk, { m: st.loc.acc || '?' })); acts = '<button type="button" class="btn ghost small" data-loc="get">' + esc(l.locUpdate) + '</button>'; }
+  else {
+    if (st.locSkipped) { box.classList.add('no'); sTxt = esc(l.locSkipped); }
+    else if (st.locState === 'denied') sTxt = esc(l.locDenied);
+    else if (st.locState === 'unsupported') sTxt = esc(l.locUnsupported);
+    else if (st.locState) sTxt = esc(l.locFail);
+    acts = '<button type="button" class="btn primary small" data-loc="get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>' + esc(st.locState && st.locState !== 'unsupported' ? l.locRetry : l.locShare) + '</button>' +
+      (st.locState && !st.locSkipped ? '<button type="button" class="btn ghost small" data-loc="skip">' + esc(l.locSkip) + '</button>' : '');
+  }
+  $('locSt').innerHTML = sTxt; $('locAct').innerHTML = acts;
+  var map = $('map');
+  if (st.loc) {
+    var key = st.loc.lat + ',' + st.loc.lng;
+    if (map.getAttribute('data-k') !== key) {
+      var d = 0.004, b = [st.loc.lng - d, st.loc.lat - d * .7, st.loc.lng + d, st.loc.lat + d * .7].join(',');
+      map.innerHTML = '<iframe title="map" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=' + b + '&layer=mapnik&marker=' + st.loc.lat + ',' + st.loc.lng + '"></iframe>' +
+        '<span class="coords">' + st.loc.lat.toFixed(5) + ', ' + st.loc.lng.toFixed(5) + '</span>';
+      map.setAttribute('data-k', key);
+    }
+  }
+}
+$('locAct').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-loc]'); if (!b) return;
+  if (b.getAttribute('data-loc') === 'get') getLoc();
+  else { st.locSkipped = true; renderLoc(); ok('f-loc'); renderReview(); }
+});
+
+/* ---------- review ---------- */
+function renderReview() {
+  var l = L(), d = dealerByNo(st.dealerNo);
+  var edit = function (s) { return ' <button type="button" class="linkbtn" data-go="' + s + '">' + esc(l.change) + '</button>'; };
+  var desigI = T.en.desig.indexOf(st.designation);
+  var rows = [
+    [l.rDealer, esc(st.notInList ? st.dealerTyped : d ? d.name : '') + '<br><span style="color:var(--ink3)">' + esc(st.district) + '</span>' + edit(1)],
+    [l.rRep, esc(st.rep) + ' · ' + esc(desigI >= 0 ? l.desig[desigI] : st.designation)],
+    [l.rMobile, esc(st.mobile) + (st.email ? '<br>' + esc(st.email) : '')],
+    [l.rReasons, st.reasons.map(function (k) { return esc(l.reasons[k]); }).join(', ') + (st.otherReason && st.reasons.indexOf('other') >= 0 ? ' – ' + esc(st.otherReason) : '') + edit(2)]
+  ];
+  l.q.forEach(function (q, i) { var a = st.answers[i]; rows.push([(i + 1) + '. ' + q, a ? '<span class="pill ' + a + '">' + esc(l.sc[a]) + '</span>' + (i === 0 ? edit(3) : '') : '—']); });
+  $('rev').innerHTML = rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + r[1] + '</td></tr>'; }).join('');
+}
+$('rev').addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b) go(Number(b.getAttribute('data-go'))); });
+
+/* ---------- navigation ---------- */
+function showPage(id) { document.querySelectorAll('.page').forEach(function (p) { p.classList.toggle('on', p.id === id); }); }
+function go(s) {
+  step = s; showPage('p' + s); renderSteps(); navText();
+  if (s === 1) renderDealers();
+  if (s === 4) { renderReview(); if (!st.loc && !st.locState && !locBusy) getLoc(); else renderLoc(); }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  save();
+}
+function navText() {
+  var l = L();
+  $('nav').style.display = step >= 5 || !info || info.state !== 'open' || $('p-state').classList.contains('on') || $('p-load').classList.contains('on') ? 'none' : '';
+  $('backBtn').style.display = step === 0 ? 'none' : '';
+  var nb = $('nextBtn');
+  nb.className = 'btn ' + (step === 4 ? 'go' : 'primary');
+  $('nextTxt').textContent = sending ? l.sending : step === 0 ? l.start : step === 4 ? l.submit : l.next;
+  nb.disabled = sending;
+}
+$('backBtn').addEventListener('click', function () { if (step > 0) go(step - 1); });
+$('nextBtn').addEventListener('click', function () {
+  if (sending) return;
+  if (step > 0 && !validate(step)) return;
+  if (step < 4) go(step + 1); else submit();
+});
+
+/* ---------- API ---------- */
+function post(body) {
+  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+    .then(function (r) { return r.text(); }).then(function (t) { return JSON.parse(t); });
+}
+function submit() {
+  sending = true; navText();
+  var d = dealerByNo(st.dealerNo);
+  post({ action: 'surveySubmit', lang: lang, district: st.district, dealerNo: st.notInList ? '' : st.dealerNo, dealerTyped: st.notInList ? st.dealerTyped.trim() : '',
+    rep: st.rep.trim(), designation: st.designation, mobile: st.mobile.replace(/[\s-]/g, ''), email: st.email.trim(), reasons: st.reasons,
+    otherReason: st.reasons.indexOf('other') >= 0 ? st.otherReason.trim() : '', answers: st.answers, suggestion: st.suggestion.trim(),
+    lat: st.loc ? st.loc.lat : '', lng: st.loc ? st.loc.lng : '', acc: st.loc ? st.loc.acc : '', locState: st.loc ? 'gps' : (st.locState || 'skipped'),
+    confirm: st.confirm === true, started: st.started, device: navigator.userAgent.slice(0, 200), website: $('website').value })
+  .then(function (r) {
+    sending = false;
+    if (r && r.ok) {
+      localStorage.removeItem(DRAFT);
+      $('refNo').textContent = r.ref; $('replacedNote').style.display = r.replaced ? 'flex' : 'none';
+      step = 5; showPage('p5'); renderSteps(); $('bar').style.width = '100%'; navText(); window.scrollTo({ top: 0 });
+      return;
+    }
+    if (r && (r.error === 'closed' || r.error === 'notyet')) { info.state = r.error; showState(r.error); return; }
+    navText(); toast(r && r.error === 'busy' ? L().busy : r && r.error === 'invalid' ? L().eFix : L().sendErr);
+  }).catch(function () { sending = false; navText(); toast(L().sendErr); });
+}
+var curState = '';
+function showState(s) {
+  curState = s;
+  var l = L(), isNot = s === 'notyet';
+  $('stateBox').innerHTML = s === 'error'
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.4a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><path d="M3 3l18 18"/></svg><h2>' + esc(l.loadErr) + '</h2><p style="margin-top:16px"><button class="btn primary" id="retryBtn">' + esc(l.retry) + '</button></p>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h2>' + esc(isNot ? l.notyet : l.closed) + '</h2><p class="sub" style="margin-top:8px">' + esc(isNot ? fmt(l.notyetB, { d: niceDate(info.from) }) : l.closedB) + '</p>';
+  showPage('p-state'); $('steps').style.display = 'none'; navText();
+  var rb = $('retryBtn'); if (rb) rb.addEventListener('click', load);
+}
+function load() {
+  showPage('p-load');
+  post({ action: 'surveyInfo' }).then(function (r) {
+    if (!r || !r.ok) throw new Error('bad');
+    info = r;
+    buildDistricts();
+    if (info.state !== 'open') { setLang(lang); showState(info.state); return; }
+    var s = restore();
+    var pre = (location.search.match(/[?&]d=(D\d{3})/) || [])[1];
+    if (pre && dealerByNo(pre) && !st.dealerNo) { st.dealerNo = pre; st.district = dealerByNo(pre).district; }
+    buildDistricts(); fillInputs(); setLang(lang);
+    if (s > 0) {
+      $('draftNote').innerHTML = '<div class="notice info" style="margin-top:14px"><span>' + esc(L().draft) + '</span><button class="btn ghost small" id="overBtn">' + esc(L().startOver) + '</button></div>';
+      $('overBtn').addEventListener('click', function () { localStorage.removeItem(DRAFT); st = blank(); fillInputs(); setLang(lang); $('draftNote').innerHTML = ''; });
+    }
+    step = 0; showPage('p0'); renderSteps(); navText();
+  }).catch(function () { showState('error'); });
+}
+setLang(lang);
+load();
+})();
+</script>
+</body>
+</html>
