@@ -166,6 +166,8 @@ function toast(m) { var t = document.createElement('div'); t.className = 'toast'
 
 /* ---------- login ---------- */
 try { var s0 = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s0 && s0.exp > Date.now()) sess = s0; } catch (e) {}
+// already logged in to the ISO dashboard on this browser (same site): use that login
+try { if (!sess) { var g = JSON.parse(localStorage.getItem('isoGateSession') || 'null'); if (g && g.token && g.exp > Date.now()) sess = { token: g.token, name: g.name || '', view: !!g.view, exp: g.exp, iso: true }; } } catch (e) {}
 $('lf').addEventListener('submit', function (e) {
   e.preventDefault(); $('le').textContent = ''; $('lb').disabled = true; $('lb').textContent = 'Checking…';
   post({ action: 'login', user: $('lu').value, pin: $('lp').value }).then(function (r) {
@@ -175,12 +177,12 @@ $('lf').addEventListener('submit', function (e) {
     localStorage.setItem(KEY, JSON.stringify(sess)); $('lp').value = ''; start();
   }).catch(function () { $('lb').disabled = false; $('lb').textContent = 'Log in'; $('le').textContent = 'Could not reach the server.'; });
 });
-$('logout').addEventListener('click', function () { if (sess) post({ action: 'logout', token: sess.token }); localStorage.removeItem(KEY); sess = null; location.reload(); });
+$('logout').addEventListener('click', function () { if (sess) post({ action: 'logout', token: sess.token }); localStorage.removeItem(KEY); if (sess && sess.iso) localStorage.removeItem('isoGateSession'); sess = null; location.reload(); });
 function start() { $('login').classList.add('hide'); $('app').classList.remove('hide'); $('who').textContent = sess.name + (sess.view ? ' (view only)' : ''); load(); }
 function load() {
   $('main').innerHTML = '<div class="loading">Loading…</div>';
   post({ action: 'surveyResults', token: sess.token }).then(function (r) {
-    if (r.auth === false) { localStorage.removeItem(KEY); location.reload(); return; }
+    if (r.auth === false) { localStorage.removeItem(KEY); if (sess && sess.iso) localStorage.removeItem('isoGateSession'); location.reload(); return; }
     if (!r.ok) { $('main').innerHTML = '<div class="loading">' + esc(r.error || 'Error') + '</div>'; return; }
     D = r; $('sheet').href = r.sheetUrl;
     var ys = {}; ys[r.settings.year] = 1; r.responses.forEach(function (x) { if (x.year) ys[x.year] = 1; });
