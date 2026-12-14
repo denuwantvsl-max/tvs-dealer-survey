@@ -798,9 +798,12 @@ $('nextBtn').addEventListener('click', function () {
 });
 
 /* ---------- API ---------- */
-function post(body) {
-  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
-    .then(function (r) { return r.text(); }).then(function (t) { return JSON.parse(t); });
+function post(body, ms) {
+  // time limit, so a dropped connection never leaves the dealer waiting on "Sending..." (answers stay on the phone)
+  var ctl = window.AbortController ? new AbortController() : null, timer = ctl ? setTimeout(function () { ctl.abort(); }, ms || 30000) : 0;
+  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.text(); }).then(function (t) { clearTimeout(timer); return JSON.parse(t); })
+    .catch(function (e) { clearTimeout(timer); throw e; });
 }
 function submit() {
   sending = true; navText();
@@ -809,7 +812,7 @@ function submit() {
     rep: st.rep.trim(), designation: st.designation, mobile: st.mobile.replace(/[\s-]/g, ''), email: st.email.trim(), reasons: st.reasons,
     otherReason: st.reasons.indexOf('other') >= 0 ? st.otherReason.trim() : '', answers: st.answers, suggestion: st.suggestion.trim(),
     lat: st.loc ? st.loc.lat : '', lng: st.loc ? st.loc.lng : '', acc: st.loc ? st.loc.acc : '', locState: st.loc ? 'gps' : (st.locState || 'skipped'),
-    confirm: st.confirm === true, started: st.started, device: navigator.userAgent.slice(0, 200), website: $('website').value })
+    confirm: st.confirm === true, started: st.started, device: navigator.userAgent.slice(0, 200), website: $('website').value }, 90000)
   .then(function (r) {
     sending = false;
     if (r && r.ok) {
